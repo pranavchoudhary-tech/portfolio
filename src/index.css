@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+/* Theme tokens. Tailwind generates bg-brand, text-brand etc. from these. */
+@theme {
+  --font-sans: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --color-ink: #0b0b0b;          /* text, borders, primary buttons */
+  --color-paper: #ffffff;        /* page background */
+  --color-mist: #f3f6f4;         /* soft section background */
+  --color-muted: #545a57;        /* secondary text */
+  --color-brand: #00a86b;        /* emerald, with ink text on top */
+  --color-brand-dark: #007a4d;   /* emerald for text on white (passes contrast) */
+  --color-brand-soft: #e3f6ee;   /* pale emerald for chips */
+  --color-blush: #ffd6e0;        /* pink support colour */
+  --color-night: #04140d;        /* dark sections */
+  --color-night-soft: #0c2419;   /* cards on dark sections */
+  --color-night-line: #23473a;   /* borders on dark sections */
+  --color-night-muted: #a9c2b6;  /* secondary text on dark sections */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem; /* keeps section titles clear of the sticky header */
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  h1, h2, h3, h4 {
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  ::selection {
+    background: var(--color-blush);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  /*
+    Grids without grid-cols-* get one column that can shrink, so long words
+    can't push the page wider than a phone. grid-cols-* utilities still win.
+  */
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  dialog::backdrop {
+    background: rgb(4 20 13 / 0.6);
+  }
+}
+
+/* Blinking cursor in the hero illustration */
+@keyframes blink {
+  50% { opacity: 0; }
+}
+.cursor-blink {
+  animation: blink 1s steps(1) infinite;
+}
+
+/* reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
