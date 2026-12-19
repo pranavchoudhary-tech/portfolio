@@ -9,12 +9,17 @@ export default function NotFound() {
   return (
     <>
       <Navbar />
-      <main id="main" className="py-28">
+      <main id="main" className="grain relative isolate overflow-hidden pt-44 pb-32">
+        <div aria-hidden="true" className="absolute inset-0 -z-10">
+          <div className="bg-grid fade-radial absolute inset-0" />
+        </div>
         <Container>
-          <p className="text-7xl font-extrabold text-brand-dark">404</p>
-          <h1 className="mt-4 text-4xl font-extrabold">This page doesn't exist</h1>
-          <p className="mt-3 text-lg text-muted">The link may be old or mistyped.</p>
-          <Button to="/" className="mt-8">
+          <p className="font-mono text-sm text-lime">Error 404</p>
+          <h1 className="mt-4 text-[clamp(2.75rem,7vw,5rem)] font-bold">
+            This page doesn't <em className="text-lime">exist</em>.
+          </h1>
+          <p className="mt-5 max-w-lg text-lg text-fog">The link may be old or mistyped. Everything lives on the home page.</p>
+          <Button to="/" arrow className="mt-9">
             Back to the home page
           </Button>
         </Container>

@@ -4,23 +4,25 @@ export const experience = [
     role: 'Quantitative Research Consultant',
     org: 'WorldQuant',
     period: 'Nov 2026 – Present',
-    icon: 'TrendingUp',
     // TODO: one line on the work
-    summary: 'Quantitative research as a consultant with WorldQuant.',
+    summary: '',
   },
   {
     role: 'Freelance web developer',
     org: 'Self-employed · Bangalore',
     period: 'Taking clients now',
-    icon: 'Store',
-    summary:
-      'Websites for local restaurants, cafes, retail shops and hotels: menus, product catalogues, WhatsApp ordering and Google Maps.',
+    summary: 'Websites for restaurants, cafes, shops and hotels: menus, catalogues, WhatsApp ordering and Google Maps.',
+  },
+  {
+    role: 'Open-source contributor',
+    org: 'CPython, pandas, openSUSE and more',
+    period: '2026 – Present',
+    summary: '92 merged pull requests on GitHub, 28 of them in projects run by other communities.',
   },
   {
     role: 'B.Tech, Computer Science and Engineering (AI & ML)',
     org: 'Newton School of Technology, Bangalore',
     period: 'Second year · 3rd semester',
-    icon: 'GraduationCap',
     summary: 'CGPA 8.0/10.',
   },
 ]

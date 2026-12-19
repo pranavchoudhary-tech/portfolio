@@ -1,10 +1,9 @@
 // id has to match a section id on the page
 export const navLinks = [
+  { id: 'work', label: 'Work' },
+  { id: 'open-source', label: 'Open source' },
   { id: 'about', label: 'About' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'projects', label: 'Projects' },
   { id: 'services', label: 'Services' },
-  { id: 'demos', label: 'Demos' },
   { id: 'pricing', label: 'Pricing' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'faq', label: 'FAQ' },
 ]

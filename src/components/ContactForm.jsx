@@ -12,8 +12,8 @@ const visitorTypes = [
   'Restaurant or cafe',
   'Retail shop',
   'Hotel or guest house',
-  'Salon',
-  'Other small business',
+  'Salon or small business',
+  'Startup or company',
   'Recruiter or developer',
 ]
 
@@ -76,20 +76,24 @@ export default function ContactForm() {
   }
 
   const field =
-    'mt-1.5 w-full rounded-xl border-2 border-ink bg-paper px-4 py-3 text-base outline-none transition-shadow focus:shadow-[0_0_0_3px_var(--color-brand)]'
-  const label = 'block font-semibold'
-  const error = 'mt-1.5 text-sm font-medium text-red-700'
+    'mt-2 w-full rounded-xl border border-white/10 bg-night px-4 py-3 text-base text-snow outline-none transition-[border-color,box-shadow] placeholder:text-fog/60 focus:border-lime/60 focus:shadow-[0_0_0_4px_rgb(196_248_42/0.12)] aria-[invalid=true]:border-red-400/70'
+  const label = 'block text-sm font-medium text-snow/90'
+  const error = 'mt-1.5 text-sm font-medium text-red-300'
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="rounded-3xl border-2 border-ink bg-paper p-6 text-ink sm:p-8">
-      <h3 className="text-2xl font-bold">Send me a message</h3>
-      <p className="mt-1 text-muted">Takes a minute. Your message opens in WhatsApp or email, ready to send.</p>
+    <form
+      onSubmit={handleSubmit}
+      noValidate
+      className="rounded-[28px] border border-white/10 bg-night-2/80 p-6 shadow-[0_40px_100px_-40px_rgb(0_0_0/0.9)] backdrop-blur sm:p-8"
+    >
+      <h3 className="text-2xl font-semibold tracking-tight">Send me a message</h3>
+      <p className="mt-1.5 text-fog">Takes a minute. It opens in WhatsApp or your email app, ready to send.</p>
 
       {!whatsapp && !email && (
         <Placeholder className="mt-4">TODO: WhatsApp number or email (data/profile.js), the form has nowhere to send</Placeholder>
       )}
 
-      <div className="mt-6 grid gap-5 sm:grid-cols-2">
+      <div className="mt-7 grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="contact-name" className={label}>
             Your name
@@ -112,7 +116,7 @@ export default function ContactForm() {
         </div>
         <div>
           <label htmlFor="contact-business" className={label}>
-            Business <span className="font-normal text-muted">(optional)</span>
+            Business <span className="font-normal text-fog">(optional)</span>
           </label>
           <input
             id="contact-business"
@@ -170,7 +174,7 @@ export default function ContactForm() {
         </div>
       </div>
 
-      <div className="mt-6 flex flex-wrap gap-3">
+      <div className="mt-7 flex flex-wrap gap-3">
         {(whatsapp || !email) && (
           <Button type="submit" disabled={!whatsapp}>
             <WhatsAppIcon className="size-5" /> Send on WhatsApp
@@ -179,7 +183,7 @@ export default function ContactForm() {
         {(email || !whatsapp) && (
           <Button
             type={whatsapp ? 'button' : 'submit'}
-            variant={whatsapp ? 'secondary' : 'primary'}
+            variant={whatsapp ? 'ghost' : 'primary'}
             onClick={whatsapp ? () => send('email') : undefined}
             disabled={!email}
           >
@@ -188,7 +192,7 @@ export default function ContactForm() {
         )}
       </div>
 
-      <p role="status" className="mt-4 min-h-6 font-medium text-brand-dark">
+      <p role="status" className="mt-4 min-h-6 text-sm font-medium text-lime">
         {status}
       </p>
     </form>

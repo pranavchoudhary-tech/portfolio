@@ -1,4 +1,5 @@
 // price: null shows "Price on request" (the section copy changes once any price is set)
+// featured: the dark "Recommended" card
 export const packages = [
   {
     id: 'starter',

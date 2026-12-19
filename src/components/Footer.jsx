@@ -1,72 +1,85 @@
 import { Link } from 'react-router-dom'
-import { Mail } from 'lucide-react'
-import { profile } from '../data/profile.js'
+import { ArrowUp } from 'lucide-react'
 import { navLinks } from '../data/navigation.js'
-import { GitHubIcon, LinkedInIcon } from './BrandIcons.jsx'
+import { profile } from '../data/profile.js'
+import { whatsappLink } from '../lib/contact.js'
 import Container from './Container.jsx'
+import { Logo } from './Navbar.jsx'
 
 export default function Footer() {
-  const { github, linkedin, email } = profile.contact
-  const socials = [
-    github && { label: 'GitHub', href: github, Icon: GitHubIcon },
-    linkedin && { label: 'LinkedIn', href: linkedin, Icon: LinkedInIcon },
-    email && { label: 'Email', href: `mailto:${email}`, Icon: Mail },
+  const { github, linkedin, email, whatsapp } = profile.contact
+  const year = new Date().getFullYear()
+
+  const elsewhere = [
+    github && { label: 'GitHub', href: github },
+    linkedin && { label: 'LinkedIn', href: linkedin },
+    whatsapp && { label: 'WhatsApp', href: whatsappLink(whatsapp) },
+    email && { label: 'Email', href: `mailto:${email}` },
   ].filter(Boolean)
 
   return (
-    <footer className="bg-night text-paper">
-      <Container className="grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
-        <div>
-          <p className="flex items-center gap-2.5 text-lg font-extrabold">
-            <span className="grid size-9 place-items-center rounded-lg bg-brand text-sm text-ink">PC</span>
-            {profile.name}
-          </p>
-          <p className="mt-4 max-w-sm text-night-muted">
-            Developer, freelancer and open source contributor in {profile.location.split(',')[0]}. Websites for
-            restaurants, cafes, shops and hotels.
-          </p>
+    <footer className="relative overflow-hidden border-t border-white/[0.07] pt-16">
+      <Container>
+        <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
+          <div>
+            <Logo />
+            <p className="mt-5 max-w-sm text-fog">
+              Full-stack developer in {profile.location.split(',')[0]}, building fast, honest websites for businesses.
+            </p>
+          </div>
+
+          <nav aria-label="Footer">
+            <h2 className="font-mono text-xs tracking-[0.18em] text-fog uppercase">Explore</h2>
+            <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5">
+              {[...navLinks, { id: 'contact', label: 'Contact' }].map((link) => (
+                <li key={link.id}>
+                  <Link to={`/#${link.id}`} className="text-snow/80 transition-colors hover:text-lime">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div>
+            <h2 className="font-mono text-xs tracking-[0.18em] text-fog uppercase">Elsewhere</h2>
+            <ul className="mt-4 space-y-2.5">
+              {elsewhere.map((item) => {
+                const external = item.href.startsWith('http')
+                return (
+                  <li key={item.label}>
+                    <a
+                      href={item.href}
+                      {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
+                      className="text-snow/80 transition-colors hover:text-lime"
+                    >
+                      {item.label}
+                      {external && <span className="sr-only"> (opens in a new tab)</span>}
+                    </a>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
         </div>
 
-        <nav aria-label="Footer">
-          <h2 className="font-bold">On this page</h2>
-          <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-1">
-            {navLinks.map((link) => (
-              <li key={link.id}>
-                <Link to={`/#${link.id}`} className="inline-flex min-h-10 items-center text-night-muted hover:text-paper">
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <div>
-          <h2 className="font-bold">Find me online</h2>
-          <ul className="mt-3 space-y-1">
-            {socials.map(({ label, href, Icon }) => (
-              <li key={label}>
-                <a
-                  href={href}
-                  target={href.startsWith('http') ? '_blank' : undefined}
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-10 items-center gap-2.5 text-night-muted hover:text-paper"
-                >
-                  <Icon className="size-5" aria-hidden="true" /> {label}
-                </a>
-              </li>
-            ))}
-          </ul>
+        <div className="mt-16 flex flex-col-reverse gap-4 border-t border-white/[0.07] py-6 text-sm text-fog sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © {year} {profile.name}. Built with React and Tailwind CSS.
+          </p>
+          <a href="#top" className="inline-flex items-center gap-1.5 transition-colors hover:text-snow">
+            Back to top <ArrowUp className="size-4" aria-hidden="true" />
+          </a>
         </div>
       </Container>
 
-      <div className="border-t border-night-line">
-        <Container className="flex flex-wrap justify-between gap-2 py-5 text-sm text-night-muted">
-          <p>
-            © {new Date().getFullYear()} {profile.name}
-          </p>
-          <p>Built with React, Vite and Tailwind CSS</p>
-        </Container>
-      </div>
+      {/* big faded name, just decoration */}
+      <p
+        aria-hidden="true"
+        className="pointer-events-none -mb-[3.5vw] bg-gradient-to-b from-white/[0.12] to-white/0 bg-clip-text text-center text-[21vw] leading-[0.8] font-bold tracking-[-0.06em] text-transparent select-none"
+      >
+        {profile.name.split(' ')[0]}
+      </p>
     </footer>
   )
 }

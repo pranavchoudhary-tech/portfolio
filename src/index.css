@@ -1,47 +1,87 @@
 @import "tailwindcss";
 
-/* Theme tokens. Tailwind generates bg-brand, text-brand etc. from these. */
+/* Theme tokens. Tailwind generates bg-lime, text-lime etc. from these. */
 @theme {
   --font-sans: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* only for the <em> accents in headings */
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
 
-  --color-ink: #0b0b0b;          /* text, borders, primary buttons */
-  --color-paper: #ffffff;        /* page background */
-  --color-mist: #f3f6f4;         /* soft section background */
-  --color-muted: #545a57;        /* secondary text */
-  --color-brand: #00a86b;        /* emerald, with ink text on top */
-  --color-brand-dark: #007a4d;   /* emerald for text on white (passes contrast) */
-  --color-brand-soft: #e3f6ee;   /* pale emerald for chips */
-  --color-blush: #ffd6e0;        /* pink support colour */
-  --color-night: #04140d;        /* dark sections */
-  --color-night-soft: #0c2419;   /* cards on dark sections */
-  --color-night-line: #23473a;   /* borders on dark sections */
-  --color-night-muted: #a9c2b6;  /* secondary text on dark sections */
+  /* dark */
+  --color-night: #09090b;    /* page background */
+  --color-night-2: #101013;  /* raised panels */
+  --color-night-3: #17171c;  /* cards and inputs */
+  --color-line: #27272d;     /* borders on dark */
+  --color-snow: #f4f4f5;     /* main text on dark */
+  --color-fog: #a1a1aa;      /* secondary text on dark (7.7:1 contrast) */
+
+  /* light "paper" panel */
+  --color-paper: #f3f1ec;
+  --color-paper-2: #e8e5dd;
+  --color-ink: #0c0c0e;      /* text on paper */
+  --color-stone: #57534e;    /* secondary text on paper (6.7:1 contrast) */
+
+  /* Accents */
+  --color-lime: #c4f82a;      /* main accent */
+  --color-lime-deep: #3f6212; /* lime is too light for text on paper */
+  --color-violet: #a78bfa;    /* "merged" badges, like GitHub's */
+
+  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+  --animate-float: float 9s ease-in-out infinite;
+  --animate-ping-slow: ping-slow 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    50% { transform: translate3d(0, -18px, 0); }
+  }
+  @keyframes ping-slow {
+    75%, 100% { transform: scale(2.4); opacity: 0; }
+  }
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem; /* keeps section titles clear of the sticky header */
+    scroll-padding-top: 6rem; /* keeps section titles clear of the floating header */
+    background: var(--color-night);
+    color-scheme: dark; /* dark scrollbars and form controls */
   }
   body {
-    @apply bg-paper text-ink font-sans antialiased;
+    @apply bg-night text-snow font-sans antialiased;
     font-size: 17px;
     line-height: 1.6;
   }
   h1, h2, h3, h4 {
-    line-height: 1.08;
-    letter-spacing: -0.015em;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
     text-wrap: balance;
   }
+  /* <em> in headings becomes the serif accent, scaled up a little to match the sans */
+  :is(h1, h2, h3) em {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.08em;
+    letter-spacing: -0.01em;
+    padding-right: 0.04em; /* stops the italic's last letter being clipped */
+  }
+  p {
+    text-wrap: pretty;
+  }
   ::selection {
-    background: var(--color-blush);
+    background: var(--color-lime);
     color: var(--color-ink);
   }
   :focus-visible {
-    outline: 3px solid var(--color-brand);
+    outline: 2px solid var(--color-lime);
     outline-offset: 3px;
-    border-radius: 6px;
+    border-radius: 8px;
+  }
+  /* lime outlines are invisible on paper */
+  .on-paper :focus-visible {
+    outline-color: var(--color-ink);
   }
   /*
     Grids without grid-cols-* get one column that can shrink, so long words
@@ -50,17 +90,57 @@
   .grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  dialog::backdrop {
-    background: rgb(4 20 13 / 0.6);
+}
+
+/* faint grid behind the hero */
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* fade out towards the edges */
+@utility fade-radial {
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 75%);
+}
+@utility fade-x {
+  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+}
+
+/* grain overlay, hides banding in dark gradients */
+@utility grain {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 }
 
-/* Blinking cursor in the hero illustration */
-@keyframes blink {
-  50% { opacity: 0; }
-}
-.cursor-blink {
-  animation: blink 1s steps(1) infinite;
+/*
+  Glow that follows the mouse. --x/--y come from SpotlightEffect.jsx;
+  isolation and z-index -1 keep it above the card background but under the text.
+*/
+@utility spotlight {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), var(--glow, rgb(196 248 42 / 0.1)), transparent 45%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  &:hover::before {
+    opacity: 1;
+  }
 }
 
 /* reduced motion */

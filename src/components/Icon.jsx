@@ -1,14 +1,12 @@
 import {
-  BedDouble, CodeXml, Code2, Cpu, Database, GitBranch, Globe, GraduationCap, Layers, MapPin,
-  MessageCircle, Mic, Rocket, Scissors, Send, ShoppingBag, Store, TrendingUp, Trophy, Users,
-  UtensilsCrossed, Wrench,
+  CalendarCheck, Camera, GitMerge, Globe, KeyRound, LayoutDashboard, MapPin, MapPinOff, MessageCircle,
+  MessagesSquare, Mic, Smartphone, Trophy, UserRound, Users, UtensilsCrossed, Wrench, Zap,
 } from 'lucide-react'
 
 // data files refer to icons by name, add new ones here
 const icons = {
-  BedDouble, CodeXml, Code2, Cpu, Database, GitBranch, Globe, GraduationCap, Layers, MapPin,
-  MessageCircle, Mic, Rocket, Scissors, Send, ShoppingBag, Store, TrendingUp, Trophy, Users,
-  UtensilsCrossed, Wrench,
+  CalendarCheck, Camera, GitMerge, Globe, KeyRound, LayoutDashboard, MapPin, MapPinOff, MessageCircle,
+  MessagesSquare, Mic, Smartphone, Trophy, UserRound, Users, UtensilsCrossed, Wrench, Zap,
 }
 
 export default function Icon({ name, ...props }) {

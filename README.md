@@ -1,8 +1,6 @@
 # Portfolio
 
-My personal portfolio, plus a page about the websites I build for local businesses in Bangalore. It's built with React, Vite, Tailwind CSS v4, Framer Motion and Lucide icons.
-
-It also has three demo sites, for a restaurant, a shop and a hotel, to show what a small business site could look like. The businesses are made up, and each demo says so.
+My personal site. It covers my projects, my open source work, and the websites I build for local businesses. It's a single page built with React, Vite, Tailwind CSS v4 and Framer Motion.
 
 ## Running it
 
@@ -15,23 +13,40 @@ npm run preview  # serve the build locally
 
 ## Where things are
 
-- `src/data/`: all the content (profile, skills, experience, projects, services, demos, pricing)
-- `src/sections/`: home page sections, in page order
-- `src/components/`: shared pieces (Button, Section, Navbar, ContactForm, ...)
-- `src/demos/`: the three demo sites, lazy-loaded so the home page stays small
+The content is all in `src/data/`, so most updates don't touch the components:
+
+- `profile.js`: intro, education, contact links
+- `projects.js`: featured and smaller projects
+- `openSource.js`: merged PR counts and the PRs in the hero feed
+- `experience.js`, `achievements.js`, `skills.js`
+- `services.js`, `process.js`, `pricing.js`, `faq.js`
+
+Sections are in `src/sections/` in page order, and shared pieces are in `src/components/`. Colours and fonts are theme tokens at the top of `src/index.css`.
 
 Anything left empty in the data files is hidden on the live site. In dev it shows up as a dashed TODO note instead.
 
 ## Notes
 
-- The contact form has no backend. It builds the message and opens WhatsApp or email with it.
-- The demo pages are `noindex`. Their WhatsApp buttons show a preview of the message instead of sending it.
-- `vercel.json` rewrites every path to `index.html`, so links like `/demos/restaurant` still work after a refresh.
+- The contact form has no backend. It puts the message together and opens WhatsApp (or email) with it. The pricing buttons preselect a package with `?package=<id>`.
+- Screenshots are in `public/work/` as 16:10 AVIF files with a JPEG fallback. On a Mac:
+
+  ```bash
+  sips -s format avif -s formatOptions 62 shot.png --out public/work/name.avif
+  sips -s format jpeg -s formatOptions 80 shot.png --out public/work/name.jpg
+  ```
+
+- Animations respect the reduced motion setting, and the PR feed can be paused.
+- The build copies `index.html` to `dist/404.html`, so unknown URLs get a real 404 with the site's own page.
+
+## Deploying
+
+Netlify's free plan works, but Vercel's Hobby plan is for non-commercial use only. Use build command `npm run build` and publish directory `dist`.
 
 ## TODO
 
 - [ ] Prices
-- [ ] Project links
+- [ ] Photo
+- [ ] Links for Shadow Descent and the Mini Drone
 - [ ] WorldQuant summary
 - [ ] openSUSE talk title
-- [ ] Real screenshots instead of the drawn project art
+- [ ] `og:image` and a sitemap once there's a domain

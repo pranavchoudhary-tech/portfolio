@@ -1,19 +1,24 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import { navLinks } from '../data/navigation.js'
+import { profile } from '../data/profile.js'
+import { whatsappLink } from '../lib/contact.js'
 import useActiveSection from '../hooks/useActiveSection.js'
+import { WhatsAppIcon } from './BrandIcons.jsx'
 import Button from './Button.jsx'
 
 // all section ids, including ones without a nav link, so nothing stays highlighted there
-const sectionIds = ['about', 'skills', 'experience', 'projects', 'achievements', 'services', 'demos', 'pricing', 'contact']
+const sectionIds = ['work', 'open-source', 'about', 'services', 'process', 'pricing', 'faq', 'contact']
 
-function Logo({ onClick }) {
+export function Logo({ onClick }) {
   return (
-    <Link to="/" onClick={onClick} className="flex items-center gap-2.5 text-lg font-extrabold whitespace-nowrap">
-      <span className="grid size-9 shrink-0 place-items-center rounded-lg border-2 border-ink bg-brand text-sm text-ink">PC</span>
-      Pranav Choudhary
+    <Link to="/" onClick={onClick} className="flex items-center gap-2.5 rounded-full pr-2 font-semibold tracking-tight whitespace-nowrap">
+      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-lime text-sm font-bold text-ink">
+        {profile.initials}
+      </span>
+      {profile.name}
     </Link>
   )
 }
@@ -22,109 +27,152 @@ export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const active = useActiveSection(sectionIds)
+  const toggleRef = useRef(null)
 
-  // Show the bottom border once the page has scrolled
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
+    const onScroll = () => setScrolled(window.scrollY > 12)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Close the mobile menu with the Escape key
+  // lock page scroll and close on Escape while the mobile menu is open
   useEffect(() => {
     if (!open) return
-    const onKey = (e) => e.key === 'Escape' && setOpen(false)
+    document.body.style.overflow = 'hidden'
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        setOpen(false)
+        toggleRef.current?.focus()
+      }
+    }
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', onKey)
+    }
   }, [open])
 
   const close = () => setOpen(false)
+  const solid = scrolled || open
 
   return (
-    <header
-      className={`sticky top-0 z-40 border-b-2 bg-paper/95 backdrop-blur transition-colors ${
-        scrolled || open ? 'border-ink' : 'border-transparent'
-      }`}
-    >
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-lime focus:px-4 focus:py-2 focus:text-ink"
       >
         Skip to content
       </a>
 
-      <nav aria-label="Main" className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-5 sm:px-8">
-        <div className="mr-auto">
-          <Logo onClick={close} />
-        </div>
+      <nav
+        aria-label="Main"
+        className={`mx-auto flex h-14 max-w-[1240px] items-center gap-3 rounded-full border px-2 transition-[background-color,border-color,box-shadow] duration-300 ${
+          solid
+            ? 'border-white/10 bg-night/70 shadow-[0_12px_40px_-12px_rgb(0_0_0/0.7)] backdrop-blur-xl'
+            : 'border-transparent'
+        }`}
+      >
+        <Logo onClick={close} />
 
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="mx-auto hidden items-center gap-0.5 lg:flex">
           {navLinks.map((link) => (
             <li key={link.id}>
               <Link
                 to={`/#${link.id}`}
                 aria-current={active === link.id ? 'location' : undefined}
-                className={`rounded-lg px-2.5 py-2 font-medium whitespace-nowrap transition-colors hover:text-brand-dark ${
-                  active === link.id ? 'text-brand-dark' : ''
+                className={`relative isolate block rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
+                  active === link.id ? 'text-snow' : 'text-fog hover:text-snow'
                 }`}
               >
+                {/* active pill, animated between links with layoutId */}
+                {active === link.id && (
+                  <motion.span
+                    layoutId="nav-pill"
+                    className="absolute inset-0 -z-10 rounded-full bg-white/[0.09]"
+                    transition={{ type: 'spring', bounce: 0.2, duration: 0.5 }}
+                  />
+                )}
                 {link.label}
               </Link>
             </li>
           ))}
         </ul>
 
-        {/* "hidden" on Button loses to its inline-flex, so hide a wrapper instead */}
-        <div className="hidden shrink-0 sm:block">
-          <Button to="/#contact" className="min-h-10 px-4 whitespace-nowrap">
-            Hire me
-          </Button>
+        <div className="ml-auto flex items-center gap-2 lg:ml-0">
+          {/* "hidden" on Button loses to its inline-flex, so hide a wrapper instead */}
+          <div className="hidden sm:block">
+            <Button to="/#contact" size="sm">
+              Let's talk
+            </Button>
+          </div>
+          <button
+            ref={toggleRef}
+            type="button"
+            onClick={() => setOpen((o) => !o)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            className="grid size-10 place-items-center rounded-full border border-white/15 text-snow transition-colors hover:bg-white/10 lg:hidden"
+          >
+            {open ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
+          </button>
         </div>
-
-        <button
-          type="button"
-          onClick={() => setOpen((o) => !o)}
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          aria-label={open ? 'Close menu' : 'Open menu'}
-          className="grid size-11 place-items-center rounded-lg border-2 border-ink lg:hidden"
-        >
-          {open ? <X className="size-5" /> : <Menu className="size-5" />}
-        </button>
       </nav>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            id="mobile-menu"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="overflow-hidden border-t-2 border-ink lg:hidden"
-          >
-            <ul className="mx-auto max-w-6xl px-5 py-2 sm:px-8">
-              {navLinks.map((link) => (
-                <li key={link.id}>
-                  <Link
-                    to={`/#${link.id}`}
-                    onClick={close}
-                    className="flex min-h-12 items-center border-b border-ink/10 text-lg font-semibold"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-              <li className="py-4 sm:hidden">
-                <Button to="/#contact" onClick={close} className="w-full">
-                  Hire me
-                </Button>
-              </li>
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <AnimatePresence>{open && <MobileMenu onNavigate={close} />}</AnimatePresence>
     </header>
+  )
+}
+
+function MobileMenu({ onNavigate }) {
+  const { whatsapp } = profile.contact
+  const firstLink = useRef(null)
+
+  // focus the first link when the menu opens
+  useEffect(() => firstLink.current?.focus(), [])
+
+  return (
+    <motion.div
+      id="mobile-menu"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
+      className="fixed inset-0 -z-10 overflow-y-auto bg-night/95 backdrop-blur-xl lg:hidden"
+    >
+      <div className="flex min-h-full flex-col justify-between px-6 pt-28 pb-10">
+        <ul>
+          {[...navLinks, { id: 'contact', label: 'Contact' }].map((link, i) => (
+            <motion.li
+              key={link.id}
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.04 * i, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <Link
+                ref={i === 0 ? firstLink : undefined}
+                to={`/#${link.id}`}
+                onClick={onNavigate}
+                className="flex items-baseline gap-4 border-b border-white/[0.07] py-4 text-3xl font-semibold tracking-tight"
+              >
+                <span className="font-mono text-xs text-fog">0{i + 1}</span>
+                {link.label}
+              </Link>
+            </motion.li>
+          ))}
+        </ul>
+        <div className="mt-10 grid gap-3 sm:grid-cols-2">
+          <Button to="/#contact" onClick={onNavigate} arrow>
+            Start your project
+          </Button>
+          {whatsapp && (
+            <Button href={whatsappLink(whatsapp)} variant="ghost">
+              <WhatsAppIcon className="size-5" /> WhatsApp me
+            </Button>
+          )}
+        </div>
+      </div>
+    </motion.div>
   )
 }
