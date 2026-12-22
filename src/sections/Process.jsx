@@ -14,7 +14,6 @@ export default function Process() {
         </>
       }
       intro="A simple process, so you always know what's happening and what comes next."
-      className="pt-4 sm:pt-8"
     >
       <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {steps.map((step, i) => (

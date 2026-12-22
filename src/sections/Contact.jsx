@@ -1,6 +1,6 @@
 import { ArrowUpRight, Mail } from 'lucide-react'
 import { profile } from '../data/profile.js'
-import { whatsappLink } from '../lib/contact.js'
+import { greeting, whatsappLink } from '../lib/contact.js'
 import { GitHubIcon, LinkedInIcon, WhatsAppIcon } from '../components/BrandIcons.jsx'
 import Button from '../components/Button.jsx'
 import Container from '../components/Container.jsx'
@@ -23,7 +23,7 @@ export default function Contact() {
 
   // empty ones are skipped (dev shows a placeholder)
   const methods = [
-    { key: 'whatsapp', label: 'WhatsApp', Icon: WhatsAppIcon, value: whatsapp, href: whatsapp && whatsappLink(whatsapp), text: whatsapp && prettyPhone(whatsapp) },
+    { key: 'whatsapp', label: 'WhatsApp', Icon: WhatsAppIcon, value: whatsapp, href: whatsapp && whatsappLink(whatsapp, greeting), text: whatsapp && prettyPhone(whatsapp) },
     { key: 'email', label: 'Email', Icon: Mail, value: email, href: email && `mailto:${email}`, text: email },
     { key: 'linkedin', label: 'LinkedIn', Icon: LinkedInIcon, value: linkedin, href: linkedin, text: linkedin && prettyUrl(linkedin) },
     { key: 'github', label: 'GitHub', Icon: GitHubIcon, value: github, href: github, text: github && prettyUrl(github) },
@@ -53,7 +53,7 @@ export default function Contact() {
 
           <div className="mt-9 flex flex-wrap gap-3">
             {whatsapp && (
-              <Button href={whatsappLink(whatsapp)} arrow>
+              <Button href={whatsappLink(whatsapp, greeting)} arrow>
                 <WhatsAppIcon className="size-5" /> Chat on WhatsApp
               </Button>
             )}

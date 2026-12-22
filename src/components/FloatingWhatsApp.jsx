@@ -1,12 +1,10 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { profile } from '../data/profile.js'
-import { whatsappLink } from '../lib/contact.js'
+import { greeting, whatsappLink } from '../lib/contact.js'
 import { WhatsAppIcon } from './BrandIcons.jsx'
 
-const greeting = "Hi Pranav, I found your website and I'd like to talk about a project."
-
-// Shows up once you scroll past the hero
+// Shows up once you scroll past the hero. Phones have the button in the navbar instead.
 export default function FloatingWhatsApp() {
   const { whatsapp } = profile.contact
   const [visible, setVisible] = useState(false)
@@ -31,7 +29,7 @@ export default function FloatingWhatsApp() {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.6, y: 20 }}
           transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-          className="group fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex items-center gap-2 rounded-full bg-[#25d366] p-3.5 text-ink shadow-[0_12px_40px_-8px_rgb(37_211_102/0.6)] sm:right-6 sm:bottom-6"
+          className="group fixed right-6 bottom-6 z-40 hidden items-center gap-2 rounded-full bg-[#25d366] p-3.5 text-ink shadow-[0_12px_40px_-8px_rgb(37_211_102/0.6)] sm:flex"
         >
           <span aria-hidden="true" className="absolute inset-0 -z-10 animate-ping-slow rounded-full bg-[#25d366]/40" />
           <WhatsAppIcon className="size-6" />

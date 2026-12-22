@@ -4,13 +4,13 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import { navLinks } from '../data/navigation.js'
 import { profile } from '../data/profile.js'
-import { whatsappLink } from '../lib/contact.js'
+import { greeting, whatsappLink } from '../lib/contact.js'
 import useActiveSection from '../hooks/useActiveSection.js'
 import { WhatsAppIcon } from './BrandIcons.jsx'
 import Button from './Button.jsx'
 
 // all section ids, including ones without a nav link, so nothing stays highlighted there
-const sectionIds = ['work', 'open-source', 'about', 'services', 'process', 'pricing', 'faq', 'contact']
+const sectionIds = ['services', 'work', 'process', 'pricing', 'faq', 'open-source', 'about', 'contact']
 
 export function Logo({ onClick }) {
   return (
@@ -18,12 +18,14 @@ export function Logo({ onClick }) {
       <span className="grid size-10 shrink-0 place-items-center rounded-full bg-lime text-sm font-bold text-ink">
         {profile.initials}
       </span>
-      {profile.name}
+      {/* no room for the name next to the buttons on very narrow phones */}
+      <span className="max-[359px]:sr-only">{profile.name}</span>
     </Link>
   )
 }
 
 export default function Navbar() {
+  const { whatsapp } = profile.contact
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const active = useActiveSection(sectionIds)
@@ -106,6 +108,18 @@ export default function Navbar() {
               Let's talk
             </Button>
           </div>
+          {/* phones get WhatsApp here, the floating button would cover the text */}
+          {whatsapp && (
+            <a
+              href={whatsappLink(whatsapp, greeting)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="grid size-11 place-items-center rounded-full bg-[#25d366] text-ink sm:hidden"
+            >
+              <WhatsAppIcon className="size-5" />
+              <span className="sr-only">Chat on WhatsApp (opens in a new tab)</span>
+            </a>
+          )}
           <button
             ref={toggleRef}
             type="button"
@@ -113,7 +127,7 @@ export default function Navbar() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}
-            className="grid size-10 place-items-center rounded-full border border-white/15 text-snow transition-colors hover:bg-white/10 lg:hidden"
+            className="grid size-11 place-items-center rounded-full border border-white/15 text-snow transition-colors hover:bg-white/10 lg:hidden"
           >
             {open ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
           </button>
@@ -163,14 +177,14 @@ function MobileMenu({ onNavigate }) {
           ))}
         </ul>
         <div className="mt-10 grid gap-3 sm:grid-cols-2">
-          <Button to="/#contact" onClick={onNavigate} arrow>
-            Start your project
-          </Button>
           {whatsapp && (
-            <Button href={whatsappLink(whatsapp)} variant="ghost">
-              <WhatsAppIcon className="size-5" /> WhatsApp me
+            <Button href={whatsappLink(whatsapp, greeting)}>
+              <WhatsAppIcon className="size-5" /> Chat on WhatsApp
             </Button>
           )}
+          <Button to="/#contact" onClick={onNavigate} variant={whatsapp ? 'ghost' : 'primary'} arrow>
+            Send a message
+          </Button>
         </div>
       </div>
     </motion.div>

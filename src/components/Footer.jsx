@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { ArrowUp } from 'lucide-react'
 import { navLinks } from '../data/navigation.js'
 import { profile } from '../data/profile.js'
-import { whatsappLink } from '../lib/contact.js'
+import { greeting, whatsappLink } from '../lib/contact.js'
 import Container from './Container.jsx'
 import { Logo } from './Navbar.jsx'
 
@@ -13,7 +13,7 @@ export default function Footer() {
   const elsewhere = [
     github && { label: 'GitHub', href: github },
     linkedin && { label: 'LinkedIn', href: linkedin },
-    whatsapp && { label: 'WhatsApp', href: whatsappLink(whatsapp) },
+    whatsapp && { label: 'WhatsApp', href: whatsappLink(whatsapp, greeting) },
     email && { label: 'Email', href: `mailto:${email}` },
   ].filter(Boolean)
 
@@ -30,10 +30,10 @@ export default function Footer() {
 
           <nav aria-label="Footer">
             <h2 className="font-mono text-xs tracking-[0.18em] text-fog uppercase">Explore</h2>
-            <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5">
+            <ul className="mt-2 grid grid-cols-2 gap-x-6">
               {[...navLinks, { id: 'contact', label: 'Contact' }].map((link) => (
                 <li key={link.id}>
-                  <Link to={`/#${link.id}`} className="text-snow/80 transition-colors hover:text-lime">
+                  <Link to={`/#${link.id}`} className="inline-flex min-h-11 items-center text-snow/80 transition-colors hover:text-lime">
                     {link.label}
                   </Link>
                 </li>
@@ -43,7 +43,7 @@ export default function Footer() {
 
           <div>
             <h2 className="font-mono text-xs tracking-[0.18em] text-fog uppercase">Elsewhere</h2>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-2">
               {elsewhere.map((item) => {
                 const external = item.href.startsWith('http')
                 return (
@@ -51,7 +51,7 @@ export default function Footer() {
                     <a
                       href={item.href}
                       {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
-                      className="text-snow/80 transition-colors hover:text-lime"
+                      className="inline-flex min-h-11 items-center text-snow/80 transition-colors hover:text-lime"
                     >
                       {item.label}
                       {external && <span className="sr-only"> (opens in a new tab)</span>}
@@ -67,7 +67,7 @@ export default function Footer() {
           <p>
             © {year} {profile.name}. Built with React and Tailwind CSS.
           </p>
-          <a href="#top" className="inline-flex items-center gap-1.5 transition-colors hover:text-snow">
+          <a href="#top" className="inline-flex min-h-11 items-center gap-1.5 transition-colors hover:text-snow">
             Back to top <ArrowUp className="size-4" aria-hidden="true" />
           </a>
         </div>

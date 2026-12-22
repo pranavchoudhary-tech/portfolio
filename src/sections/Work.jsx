@@ -182,7 +182,7 @@ function MoreProjects() {
                   </li>
                 ))}
               </ul>
-              <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-5 text-sm font-medium">
+              <div className="mt-auto flex flex-wrap items-center gap-x-5 pt-3 text-sm font-medium">
                 {project.live && <TextLink href={project.live}>Live site</TextLink>}
                 {project.repo && <TextLink href={project.repo}>Code</TextLink>}
                 {!project.live && !project.repo && <Placeholder>TODO: live or repo link (data/projects.js)</Placeholder>}
@@ -197,7 +197,7 @@ function MoreProjects() {
 
 function TextLink({ href, children }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-lime hover:underline">
+    <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 text-lime hover:underline">
       {children} <ArrowUpRight className="size-3.5" aria-hidden="true" />
       <span className="sr-only"> (opens in a new tab)</span>
     </a>

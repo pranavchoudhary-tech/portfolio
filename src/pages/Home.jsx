@@ -13,6 +13,8 @@ import Pricing from '../sections/Pricing.jsx'
 import Faq from '../sections/Faq.jsx'
 import Contact from '../sections/Contact.jsx'
 
+const paper = 'on-paper mx-2 rounded-[2rem] bg-paper text-ink sm:mx-3 sm:rounded-[2.75rem]'
+
 export default function Home() {
   return (
     <>
@@ -20,17 +22,20 @@ export default function Home() {
       <Navbar />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
-        <ProofBar />
-        <Work />
-        <OpenSource />
-        <About />
-        {/* light "paper" panel for the business sections */}
-        <div className="on-paper mx-2 rounded-[2rem] bg-paper text-ink sm:mx-3 sm:rounded-[2.75rem]">
+        {/* light "paper" panels for the business sections */}
+        <div className={paper}>
           <Services />
+        </div>
+        <Work />
+        <div className={paper}>
           <Process />
           <Pricing />
           <Faq />
         </div>
+        <div className="h-24 sm:h-32" />
+        <ProofBar />
+        <OpenSource />
+        <About />
         <Contact />
       </main>
       <Footer />

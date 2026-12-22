@@ -1,23 +1,22 @@
 import { motion } from 'framer-motion'
-import { Mic } from 'lucide-react'
+import { KeyRound, Smartphone, UserRound } from 'lucide-react'
 import { profile } from '../data/profile.js'
-import { totals } from '../data/openSource.js'
-import { featuredProjects, moreProjects } from '../data/projects.js'
+import { services } from '../data/services.js'
+import { greeting, whatsappLink } from '../lib/contact.js'
+import { WhatsAppIcon } from '../components/BrandIcons.jsx'
 import Button from '../components/Button.jsx'
 import Container from '../components/Container.jsx'
-import CountUp from '../components/CountUp.jsx'
-import PRFeed from '../components/PRFeed.jsx'
+import ServiceArt from '../components/ServiceArt.jsx'
 
 const ease = [0.22, 1, 0.36, 1]
 
-// derived from the data so it stays in sync
-const liveProjects = [...featuredProjects, ...moreProjects].filter((p) => p.live).length
-
-const stats = [
-  { value: totals.merged, label: 'pull requests merged', count: true },
-  { value: liveProjects, label: 'live projects to explore', count: true },
-  { value: '2026', label: 'openSUSE Conference speaker' },
+const promises = [
+  { Icon: UserRound, text: 'You deal with me directly' },
+  { Icon: Smartphone, text: 'Built for phones first' },
+  { Icon: KeyRound, text: 'Your domain, in your name' },
 ]
+
+const heroServices = ['website', 'whatsapp', 'menu', 'maps'].map((id) => services.find((s) => s.id === id))
 
 // headline line that slides up from behind a mask
 function Line({ delay, children }) {
@@ -39,12 +38,12 @@ const fadeUp = (delay) => ({
 })
 
 export default function Hero() {
-  const { availability, location } = profile
+  const { availability, location, contact } = profile
 
   return (
     <section
       id="top"
-      className="spotlight grain relative isolate overflow-hidden pt-32 pb-24 sm:pt-40 lg:pt-44 lg:pb-32"
+      className="spotlight grain relative isolate overflow-hidden pt-28 pb-16 sm:pt-40 sm:pb-24 lg:pt-44 lg:pb-32"
       style={{ '--glow': 'rgb(196 248 42 / 0.06)' }}
     >
       {/* background grid and glows */}
@@ -83,53 +82,68 @@ export default function Hero() {
           </h1>
 
           <motion.p {...fadeUp(0.45)} className="mt-7 max-w-xl text-lg text-fog sm:text-xl">
-            I'm Pranav, a full-stack developer in Bangalore whose code is merged into{' '}
-            <span className="text-snow">CPython, pandas and openSUSE</span>. I design and build fast, mobile-first websites
-            for restaurants, shops, hotels and growing businesses.
+            I'm Pranav, a web developer in Bangalore. I build websites for restaurants, cafes, shops and hotels, so people
+            can <span className="text-snow">see your menu or products, find you on the map and message you on WhatsApp</span>.
           </motion.p>
 
           <motion.div {...fadeUp(0.55)} className="mt-9 flex flex-wrap gap-3">
-            <Button to="/#contact" arrow>
-              Start your project
-            </Button>
+            {contact.whatsapp ? (
+              <Button href={whatsappLink(contact.whatsapp, greeting)}>
+                <WhatsAppIcon className="size-5" /> Chat on WhatsApp
+              </Button>
+            ) : (
+              <Button to="/#contact" arrow>
+                Start your project
+              </Button>
+            )}
             <Button to="/#work" variant="ghost">
               See my work
             </Button>
           </motion.div>
 
-          <motion.dl {...fadeUp(0.65)} className="mt-14 grid max-w-xl grid-cols-3 gap-5 border-t border-white/10 pt-7">
-            {stats.map((stat) => (
-              // dt comes first for screen readers, flex-col-reverse shows the number on top.
-              // justify-end keeps the numbers lined up when a label wraps.
-              <div key={stat.label} className="flex flex-col-reverse justify-end">
-                <dt className="mt-1.5 text-sm leading-snug text-fog">{stat.label}</dt>
-                <dd className="text-3xl font-semibold tracking-tight sm:text-4xl">
-                  {stat.count ? <CountUp value={stat.value} /> : stat.value}
-                </dd>
-              </div>
+          <motion.ul
+            {...fadeUp(0.65)}
+            className="mt-10 grid max-w-xl gap-3 border-t border-white/10 pt-6 sm:mt-14 sm:grid-cols-3 sm:gap-5 sm:pt-7"
+          >
+            {promises.map(({ Icon, text }) => (
+              <li key={text} className="flex items-center gap-3 text-[15px] leading-snug text-snow/85 sm:items-start">
+                <Icon className="size-5 shrink-0 text-lime" aria-hidden="true" />
+                {text}
+              </li>
             ))}
-          </motion.dl>
+          </motion.ul>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 48, rotate: 1.5 }}
-          animate={{ opacity: 1, y: 0, rotate: 0 }}
-          transition={{ duration: 1.1, ease, delay: 0.35 }}
-          className="relative"
-        >
-          <div aria-hidden="true" className="absolute -inset-8 -z-10 rounded-[40px] bg-lime/[0.07] blur-3xl" />
-          <PRFeed />
-          <div className="absolute -top-7 -left-7 hidden animate-float items-center gap-3 rounded-2xl border border-white/10 bg-night-3/90 py-2.5 pr-4 pl-2.5 shadow-[0_20px_50px_-15px_rgb(0_0_0/0.8)] backdrop-blur lg:flex">
-            <span className="grid size-9 place-items-center rounded-xl bg-lime text-ink">
-              <Mic className="size-4" aria-hidden="true" />
-            </span>
-            <span className="leading-tight">
-              <span className="block text-xs text-fog">Speaker</span>
-              <span className="block text-sm font-semibold">openSUSE Conference 2026</span>
-            </span>
-          </div>
-        </motion.div>
+        <HeroArt />
       </Container>
     </section>
+  )
+}
+
+// Desktop only. On a phone it would just push the services further down.
+function HeroArt() {
+  return (
+    <motion.div
+      aria-hidden="true"
+      initial={{ opacity: 0, y: 48, rotate: 1.5 }}
+      animate={{ opacity: 1, y: 0, rotate: 0 }}
+      transition={{ duration: 1.1, ease, delay: 0.35 }}
+      className="relative hidden lg:block"
+    >
+      <div className="absolute -inset-8 -z-10 rounded-[40px] bg-lime/[0.07] blur-3xl" />
+      <div className="grid grid-cols-2 gap-4">
+        {heroServices.map((service, i) => (
+          <div
+            key={service.id}
+            className={`group rounded-3xl bg-white p-2.5 text-ink shadow-[0_40px_80px_-30px_rgb(0_0_0/0.9)] ${
+              i % 2 ? 'translate-y-10' : ''
+            }`}
+          >
+            <ServiceArt type={service.art} />
+            <p className="px-2 pt-3 pb-1.5 text-[15px] font-semibold tracking-tight">{service.title}</p>
+          </div>
+        ))}
+      </div>
+    </motion.div>
   )
 }

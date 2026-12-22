@@ -53,7 +53,7 @@ export default function PRFeed() {
             onClick={() => setPaused((p) => !p)}
             aria-pressed={paused}
             aria-label={paused ? 'Play the pull request feed' : 'Pause the pull request feed'}
-            className="grid size-7 place-items-center rounded-md text-fog transition-colors hover:bg-white/10 hover:text-snow"
+            className="-my-2 grid size-11 place-items-center rounded-md text-fog transition-colors hover:bg-white/10 hover:text-snow"
           >
             {paused ? <Play className="size-3.5" aria-hidden="true" /> : <Pause className="size-3.5" aria-hidden="true" />}
           </button>
@@ -98,7 +98,7 @@ export default function PRFeed() {
       </ol>
 
       {/* Footer */}
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-white/[0.07] px-5 py-3.5 text-sm">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 border-t border-white/[0.07] px-5 py-1.5 text-sm">
         <p className="text-fog">
           <span className="font-semibold text-snow">{totals.merged}</span> pull requests merged
         </p>
@@ -106,7 +106,7 @@ export default function PRFeed() {
           href={mergedSearchUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 font-medium text-lime hover:underline"
+          className="inline-flex min-h-11 items-center gap-1 font-medium text-lime hover:underline"
         >
           Check them on GitHub <ArrowUpRight className="size-3.5" aria-hidden="true" />
           <span className="sr-only"> (opens in a new tab)</span>

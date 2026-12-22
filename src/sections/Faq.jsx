@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Plus } from 'lucide-react'
 import { faqs } from '../data/faq.js'
 import { profile } from '../data/profile.js'
-import { whatsappLink } from '../lib/contact.js'
+import { greeting, whatsappLink } from '../lib/contact.js'
 import { WhatsAppIcon } from '../components/BrandIcons.jsx'
 import Button from '../components/Button.jsx'
 import Container from '../components/Container.jsx'
@@ -31,7 +31,7 @@ export default function Faq() {
             className=""
           />
           {whatsapp && (
-            <Button href={whatsappLink(whatsapp)} variant="ink" className="mt-8">
+            <Button href={whatsappLink(whatsapp, greeting)} variant="ink" className="mt-8">
               <WhatsAppIcon className="size-5" /> Ask on WhatsApp
             </Button>
           )}

@@ -68,7 +68,7 @@ export const contributions = [
   },
 ]
 
-// for the hero feed
+// for the pull request feed
 export const prFeed = [
   { repo: 'python/cpython', number: 155994, title: 'Refresh COLORS and COLOR_PAIRS in curses set_term' },
   { repo: 'pandas-dev/pandas', number: 65875, title: 'Support %N directive in strptime parsing' },

@@ -1,8 +1,8 @@
 import { ArrowUpRight, GitMerge, GitPullRequest, Mic } from 'lucide-react'
 import { contributions, mergedSearchUrl, repoPullsUrl, totals } from '../data/openSource.js'
 import { achievements } from '../data/achievements.js'
-import CountUp from '../components/CountUp.jsx'
 import Placeholder from '../components/Placeholder.jsx'
+import PRFeed from '../components/PRFeed.jsx'
 import Reveal from '../components/Reveal.jsx'
 import Section from '../components/Section.jsx'
 
@@ -27,7 +27,10 @@ export default function OpenSource() {
           <ContributionCard key={project.repo} project={project} delay={(i % 3) * 0.06} />
         ))}
       </div>
-      {talk && <TalkBanner />}
+      <div className="mt-4 grid gap-4 lg:grid-cols-2">
+        <PRFeed />
+        {talk && <TalkBanner />}
+      </div>
     </Section>
   )
 }
@@ -38,14 +41,11 @@ function TotalsCard() {
       <div>
         <GitMerge className="size-7 text-lime" aria-hidden="true" />
         <p className="mt-10 text-7xl leading-none font-bold tracking-tighter sm:text-8xl">
-          <CountUp value={totals.merged} />
+          {totals.merged}
         </p>
         <p className="mt-3 text-lg text-snow">pull requests merged on GitHub</p>
         <p className="mt-6 text-fog">
-          <span className="font-semibold text-snow">
-            <CountUp value={totals.openSource} />
-          </span>{' '}
-          of them in open-source projects run by other communities, from CPython to Kubernetes. Most of the rest went
+          <span className="font-semibold text-snow">{totals.openSource}</span> of them in open-source projects run by other communities, from CPython to Kubernetes. Most of the rest went
           into my team's hackathon projects.
         </p>
       </div>
@@ -53,7 +53,7 @@ function TotalsCard() {
         href={mergedSearchUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-10 inline-flex items-center gap-1.5 font-medium text-lime hover:underline"
+        className="mt-8 inline-flex min-h-11 items-center gap-1.5 font-medium text-lime hover:underline"
       >
         See every one on GitHub <ArrowUpRight className="size-4" aria-hidden="true" />
         <span className="sr-only"> (opens in a new tab)</span>
@@ -77,7 +77,7 @@ function ContributionCard({ project, delay }) {
         </p>
       </div>
       <p className="mt-4 text-[15px] text-fog">{text}</p>
-      <div className="mt-auto flex flex-col gap-2.5 pt-5 text-sm">
+      <div className="mt-auto flex flex-col gap-1 pt-5 text-sm">
         {highlight && (
           <a href={highlight.url} target="_blank" rel="noopener noreferrer" className="group/pr flex gap-2 text-snow/90">
             <GitPullRequest className="mt-0.5 size-4 shrink-0 text-violet" aria-hidden="true" />
@@ -91,7 +91,7 @@ function ContributionCard({ project, delay }) {
           href={repoPullsUrl(repo)}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 font-medium text-lime hover:underline"
+          className="inline-flex min-h-11 items-center gap-1 font-medium text-lime hover:underline"
         >
           View pull requests <ArrowUpRight className="size-3.5" aria-hidden="true" />
           <span className="sr-only"> in {name} (opens in a new tab)</span>
@@ -103,7 +103,7 @@ function ContributionCard({ project, delay }) {
 
 function TalkBanner() {
   return (
-    <Reveal className="spotlight mt-4 flex flex-col gap-6 overflow-hidden rounded-3xl border border-white/10 bg-night-2 p-6 sm:flex-row sm:items-center sm:p-8">
+    <Reveal className="spotlight flex flex-col justify-center gap-6 overflow-hidden rounded-3xl border border-white/10 bg-night-2 p-6 sm:p-8">
       <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-lime text-ink">
         <Mic className="size-6" aria-hidden="true" />
       </span>

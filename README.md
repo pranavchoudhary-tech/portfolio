@@ -17,7 +17,7 @@ The content is all in `src/data/`, so most updates don't touch the components:
 
 - `profile.js`: intro, education, contact links
 - `projects.js`: featured and smaller projects
-- `openSource.js`: merged PR counts and the PRs in the hero feed
+- `openSource.js`: merged PR counts and the PRs in the feed
 - `experience.js`, `achievements.js`, `skills.js`
 - `services.js`, `process.js`, `pricing.js`, `faq.js`
 
