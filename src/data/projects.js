@@ -1,5 +1,4 @@
-// Screenshots go in public/work as .avif + .jpg (16:10, e.g. 1440x900).
-// Projects without one get a drawn cover (cover: 'game' | 'drone'). Empty links are hidden.
+// Screenshots go in public/work as .avif + .jpg (16:10, e.g. 1440x900). Empty links are hidden.
 export const featuredProjects = [
   {
     id: 'railblock-ai',
@@ -94,20 +93,34 @@ export const moreProjects = [
     id: 'shadow-descent',
     title: 'Shadow Descent',
     category: 'Browser game',
-    summary: 'A game that runs in the browser, written in plain JavaScript.',
-    stack: ['JavaScript'],
-    cover: 'game',
-    live: '', // TODO
-    repo: '', // TODO
+    summary:
+      'Escape across the city, clear an underground arena, then fight your own shadow. Built for a 24-hour hackathon. You need a keyboard to play.',
+    stack: ['JavaScript', 'Canvas'],
+    image: {
+      src: '/work/shadow-descent',
+      width: 1152,
+      height: 720,
+      alt: 'Shadow Descent: the player leaps over a city street past two shadow enemies.',
+    },
+    live: '/play/shadow-descent.html',
+    liveLabel: 'Play the game',
+    repo: 'https://github.com/pranavchoudhary-tech/Campfire-Hackathon',
   },
   {
-    id: 'mini-drone',
-    title: 'Mini Drone',
-    category: 'Robotics build',
-    summary: 'An Arduino-based mini drone: a robotics build in hardware and code.',
-    stack: ['Arduino', 'Robotics'],
-    cover: 'drone',
-    live: '',
-    repo: '', // TODO
+    id: 'ai-tutor',
+    title: 'AI Tutor',
+    category: 'AI study assistant',
+    summary:
+      'Upload a chapter as a PDF, ask a question, and get a short answer with page references and a matching diagram. It runs on your own computer, with no paid APIs.',
+    stack: ['Python', 'FastAPI', 'Ollama'],
+    image: {
+      src: '/work/ai-tutor',
+      width: 800,
+      height: 500,
+      alt: 'AI Tutor answering "How do we produce human voice?" with a vocal cords diagram and page sources.',
+    },
+    live: '/work/ai-tutor-demo.mp4',
+    liveLabel: 'Watch the demo',
+    repo: 'https://github.com/pranavchoudhary-tech/ai-tutor-rag',
   },
 ]

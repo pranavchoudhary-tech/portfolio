@@ -139,7 +139,10 @@ function HeroArt() {
               i % 2 ? 'translate-y-10' : ''
             }`}
           >
-            <ServiceArt type={service.art} />
+            {/* zoom shrinks the whole picture, text included */}
+            <div className="[zoom:0.62]">
+              <ServiceArt type={service.art} className="h-64 rounded-[26px]" />
+            </div>
             <p className="px-2 pt-3 pb-1.5 text-[15px] font-semibold tracking-tight">{service.title}</p>
           </div>
         ))}

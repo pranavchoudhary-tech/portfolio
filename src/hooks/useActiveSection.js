@@ -5,11 +5,16 @@ export default function useActiveSection(ids) {
   const [active, setActive] = useState('')
 
   useEffect(() => {
+    // The observer only reports changes, so keep track of what is in the band.
+    // Two sections can share it at a boundary; the lower one wins.
+    const inBand = new Set()
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id)
+        entries.forEach(({ target, isIntersecting }) => {
+          if (isIntersecting) inBand.add(target.id)
+          else inBand.delete(target.id)
         })
+        setActive(ids.filter((id) => inBand.has(id)).at(-1) ?? '')
       },
       // Only the band across the middle of the screen counts
       { rootMargin: '-45% 0px -50% 0px' },

@@ -18,7 +18,8 @@ export default function Footer() {
   ].filter(Boolean)
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/[0.07] pt-16">
+    // bottom padding keeps the last row clear of the Netlify badge
+    <footer className="border-t border-white/[0.07] pt-16 pb-16">
       <Container>
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
@@ -72,14 +73,6 @@ export default function Footer() {
           </a>
         </div>
       </Container>
-
-      {/* big faded name, just decoration */}
-      <p
-        aria-hidden="true"
-        className="pointer-events-none -mb-[3.5vw] bg-gradient-to-b from-white/[0.12] to-white/0 bg-clip-text text-center text-[21vw] leading-[0.8] font-bold tracking-[-0.06em] text-transparent select-none"
-      >
-        {profile.name.split(' ')[0]}
-      </p>
     </footer>
   )
 }

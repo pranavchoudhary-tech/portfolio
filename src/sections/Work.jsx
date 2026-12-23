@@ -9,7 +9,6 @@ import BrowserFrame from '../components/BrowserFrame.jsx'
 import Button from '../components/Button.jsx'
 import Picture from '../components/Picture.jsx'
 import Placeholder from '../components/Placeholder.jsx'
-import ProjectCover from '../components/ProjectCover.jsx'
 import Reveal from '../components/Reveal.jsx'
 import Section from '../components/Section.jsx'
 
@@ -164,13 +163,9 @@ function MoreProjects() {
             delay={i * 0.08}
             className="spotlight group flex flex-col rounded-3xl border border-white/10 bg-night-2 p-3.5"
           >
-            {project.image ? (
-              <div className="overflow-hidden rounded-xl border border-white/10">
-                <Picture {...project.image} className="transition-transform duration-700 group-hover:scale-[1.04]" />
-              </div>
-            ) : (
-              <ProjectCover type={project.cover} />
-            )}
+            <div className="overflow-hidden rounded-xl border border-white/10">
+              <Picture {...project.image} className="transition-transform duration-700 group-hover:scale-[1.04]" />
+            </div>
             <div className="flex flex-1 flex-col px-2.5 pt-5 pb-2">
               <p className="font-mono text-xs tracking-[0.18em] text-fog uppercase">{project.category}</p>
               <h4 className="mt-2 text-xl font-semibold tracking-tight">{project.title}</h4>
@@ -183,7 +178,7 @@ function MoreProjects() {
                 ))}
               </ul>
               <div className="mt-auto flex flex-wrap items-center gap-x-5 pt-3 text-sm font-medium">
-                {project.live && <TextLink href={project.live}>Live site</TextLink>}
+                {project.live && <TextLink href={project.live}>{project.liveLabel ?? 'Live site'}</TextLink>}
                 {project.repo && <TextLink href={project.repo}>Code</TextLink>}
                 {!project.live && !project.repo && <Placeholder>TODO: live or repo link (data/projects.js)</Placeholder>}
               </div>

@@ -71,7 +71,7 @@ export default function Navbar() {
         aria-label="Main"
         className={`mx-auto flex h-14 max-w-[1240px] items-center gap-3 rounded-full border px-2 transition-[background-color,border-color,box-shadow] duration-300 ${
           solid
-            ? 'border-white/10 bg-night/70 shadow-[0_12px_40px_-12px_rgb(0_0_0/0.7)] backdrop-blur-xl'
+            ? 'border-white/10 bg-night/90 shadow-[0_12px_40px_-12px_rgb(0_0_0/0.7)] backdrop-blur-xl'
             : 'border-transparent'
         }`}
       >
@@ -155,7 +155,8 @@ function MobileMenu({ onNavigate }) {
       transition={{ duration: 0.2 }}
       className="fixed inset-0 -z-10 overflow-y-auto bg-night/95 backdrop-blur-xl lg:hidden"
     >
-      <div className="flex min-h-full flex-col justify-between px-6 pt-28 pb-10">
+      {/* pb-20 keeps the buttons clear of the Netlify badge */}
+      <div className="flex min-h-full flex-col justify-between px-6 pt-24 pb-20">
         <ul>
           {[...navLinks, { id: 'contact', label: 'Contact' }].map((link, i) => (
             <motion.li
