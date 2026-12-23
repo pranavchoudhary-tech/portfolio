@@ -1,16 +1,11 @@
-// Merged PR counts, last checked 19 Dec 2026. Recount:
-// https://github.com/pulls?q=is%3Apr+author%3Apranavchoudhary-tech+is%3Amerged
 const githubUser = 'pranavchoudhary-tech'
-const mergedQuery = encodeURIComponent(`is:pr author:${githubUser} is:merged`)
+const mergedQuery = `is:pr is:merged author:${githubUser}`
 
-export const mergedSearchUrl = `https://github.com/pulls?q=${mergedQuery}`
-export const repoPullsUrl = (repo) => `https://github.com/${repo}/pulls?q=${mergedQuery}`
+export const repoPullsUrl = (repo) => `https://github.com/${repo}/pulls?q=${encodeURIComponent(mergedQuery)}`
 
-export const totals = {
-  merged: 92, // everything, team projects included
-  openSource: 28, // only other people's projects
-  asOf: 'December 2026',
-}
+// Merged PRs in other people's projects, checked 24 Dec 2026.
+// To recount, open mergedSearchUrl (below) and read the number at the top.
+export const mergedTotal = 29
 
 // biggest first; highlight is the one PR to feature
 export const contributions = [
@@ -67,6 +62,18 @@ export const contributions = [
     text: 'Fixes to the Kubernetes documentation.',
   },
 ]
+
+// one PR each, counted in the total but without a card
+const otherRepos = [
+  'gittuf/gittuf',
+  'meshery/meshery',
+  'hsf-training/training-center',
+  'OneLiteFeatherNET/AntiRedstoneClock-Remastered',
+]
+
+// GitHub's search page opens without signing in, github.com/pulls doesn't
+const repoFilter = [...contributions.map((c) => c.repo), ...otherRepos].map((repo) => `repo:${repo}`).join(' ')
+export const mergedSearchUrl = `https://github.com/search?type=pullrequests&q=${encodeURIComponent(`${mergedQuery} ${repoFilter}`)}`
 
 // for the pull request feed
 export const prFeed = [

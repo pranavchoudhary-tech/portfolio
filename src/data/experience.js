@@ -17,7 +17,7 @@ export const experience = [
     role: 'Open-source contributor',
     org: 'CPython, pandas, openSUSE and more',
     period: '2026 – Present',
-    summary: '92 merged pull requests on GitHub, 28 of them in projects run by other communities.',
+    summary: '29 merged pull requests in projects run by other communities.',
   },
   {
     role: 'B.Tech, Computer Science and Engineering (AI & ML)',

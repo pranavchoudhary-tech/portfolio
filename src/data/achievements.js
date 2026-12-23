@@ -12,7 +12,7 @@ export const achievements = [
     id: 'sih',
     title: 'Smart India Hackathon 2025',
     icon: 'Trophy',
-    text: 'Built Krishi Sankalp with my team: one of several hackathons I have taken part in.',
+    text: "Took part with my team. It's one of several hackathons I've joined.",
   },
   {
     id: 'aayam',

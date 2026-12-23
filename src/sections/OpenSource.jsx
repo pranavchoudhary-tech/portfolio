@@ -1,5 +1,5 @@
 import { ArrowUpRight, GitMerge, GitPullRequest, Mic } from 'lucide-react'
-import { contributions, mergedSearchUrl, repoPullsUrl, totals } from '../data/openSource.js'
+import { contributions, mergedSearchUrl, mergedTotal, repoPullsUrl } from '../data/openSource.js'
 import { achievements } from '../data/achievements.js'
 import Placeholder from '../components/Placeholder.jsx'
 import PRFeed from '../components/PRFeed.jsx'
@@ -41,12 +41,11 @@ function TotalsCard() {
       <div>
         <GitMerge className="size-7 text-lime" aria-hidden="true" />
         <p className="mt-10 text-7xl leading-none font-bold tracking-tighter sm:text-8xl">
-          {totals.merged}
+          {mergedTotal}
         </p>
-        <p className="mt-3 text-lg text-snow">pull requests merged on GitHub</p>
+        <p className="mt-3 text-lg text-snow">pull requests merged into open source</p>
         <p className="mt-6 text-fog">
-          <span className="font-semibold text-snow">{totals.openSource}</span> of them in open-source projects run by other communities, from CPython to Kubernetes. Most of the rest went
-          into my team's hackathon projects.
+          All of them in projects run by other communities, from CPython to Kubernetes.
         </p>
       </div>
       <a

@@ -1,4 +1,4 @@
-// AVIF with a JPEG fallback. src has no extension, e.g. /work/railblock.
+// AVIF with a JPEG fallback. src has no extension, e.g. /work/spendlens.
 // width/height only reserve the aspect ratio so the layout doesn't shift.
 export default function Picture({ src, alt, width, height, loading = 'lazy', className = '' }) {
   return (

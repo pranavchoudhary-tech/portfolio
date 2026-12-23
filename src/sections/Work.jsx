@@ -1,9 +1,6 @@
-import { useRef } from 'react'
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { ArrowUpRight, Check, Users } from 'lucide-react'
+import { ArrowUpRight, Check } from 'lucide-react'
 import { featuredProjects, moreProjects } from '../data/projects.js'
 import { profile } from '../data/profile.js'
-import useMediaQuery from '../hooks/useMediaQuery.js'
 import { GitHubIcon } from '../components/BrandIcons.jsx'
 import BrowserFrame from '../components/BrowserFrame.jsx'
 import Button from '../components/Button.jsx'
@@ -19,10 +16,10 @@ export default function Work() {
       eyebrow="Selected work"
       title={
         <>
-          Real projects, <em>live</em> on the web.
+          Real projects you can <em>try</em>.
         </>
       }
-      intro="Open them, click around, read the code. Two were built with my hackathon team, so each card says exactly which parts were mine."
+      intro="Open the live sites, play the game or watch the demo. The code for every one is on GitHub."
       aside={
         profile.contact.github && (
           <Button href={profile.contact.github} variant="ghost" arrow>
@@ -31,51 +28,18 @@ export default function Work() {
         )
       }
     >
-      <ProjectStack />
+      <div className="space-y-6">
+        {featuredProjects.map((project) => (
+          <ProjectCard key={project.id} project={project} />
+        ))}
+      </div>
       <MoreProjects />
     </Section>
   )
 }
 
-// Stacked sticky cards on large, tall screens. Phones, short screens and
-// reduced motion get a plain list so nothing ends up hidden.
-function ProjectStack() {
-  const ref = useRef(null)
-  const reduceMotion = useReducedMotion()
-  const roomy = useMediaQuery('(min-width: 1024px) and (min-height: 860px)')
-  const stack = roomy && !reduceMotion
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
-
-  return (
-    <div ref={ref} className="relative">
-      {featuredProjects.map((project, i) => (
-        <StackItem key={project.id} index={i} total={featuredProjects.length} progress={scrollYProgress} stack={stack}>
-          <ProjectCard project={project} index={i} />
-        </StackItem>
-      ))}
-    </div>
-  )
-}
-
-function StackItem({ index, total, progress, stack, children }) {
-  // The first card ends smallest; the last one doesn't shrink at all
-  const targetScale = 1 - (total - 1 - index) * 0.04
-  const scale = useTransform(progress, [index / total, 1], [1, targetScale])
-
-  return (
-    <div
-      // scroll distance before the next card covers this one
-      className={stack ? 'sticky mb-[28vh] last:mb-0' : 'mb-6 last:mb-0'}
-      style={stack ? { top: `calc(6.5rem + ${index * 1.5}rem)` } : undefined}
-    >
-      <motion.div style={stack ? { scale, transformOrigin: 'center top' } : undefined}>{children}</motion.div>
-    </div>
-  )
-}
-
-function ProjectCard({ project, index }) {
-  const { id, title, category, context, summary, contribution, built, stack, image, live, liveNote, repo, glow } = project
-  const isTeam = context.toLowerCase().startsWith('team')
+function ProjectCard({ project }) {
+  const { id, title, category, context, summary, built, stack, image, live, repo, glow } = project
 
   return (
     <article
@@ -96,23 +60,14 @@ function ProjectCard({ project, index }) {
         </div>
 
         <div>
-          <p className="flex items-center gap-3 font-mono text-xs tracking-[0.18em] text-fog uppercase">
-            <span className="text-lime">{String(index + 1).padStart(2, '0')}</span>
-            <span aria-hidden="true" className="h-px w-8 bg-white/15" />
-            {category}
-          </p>
+          <p className="font-mono text-xs tracking-[0.18em] text-fog uppercase">{category}</p>
           <h3 id={`${id}-title`} className="mt-4 text-3xl font-bold sm:text-4xl">
             {title}
           </h3>
-          <p className="mt-2.5 flex items-start gap-2 text-sm text-fog">
-            {isTeam && <Users className="mt-0.5 size-4 shrink-0" aria-hidden="true" />}
-            {context}
-          </p>
+          <p className="mt-2.5 text-sm text-fog">{context}</p>
           <p className="mt-5 leading-relaxed text-fog">{summary}</p>
 
-          <p className="mt-6 text-sm font-semibold text-snow">
-            My part <span className="font-normal text-fog">· {contribution}</span>
-          </p>
+          <p className="mt-6 text-sm font-semibold text-snow">What I built</p>
           <ul className="mt-3 space-y-2">
             {built.map((item) => (
               <li key={item} className="flex gap-3 text-[15px] leading-snug text-snow/85">
@@ -142,7 +97,6 @@ function ProjectCard({ project, index }) {
               </Button>
             )}
           </div>
-          {liveNote && <p className="mt-3 text-xs text-fog">{liveNote}</p>}
         </div>
       </div>
     </article>

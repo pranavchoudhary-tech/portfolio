@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, GitMerge, Pause, Play } from 'lucide-react'
-import { mergedSearchUrl, prFeed, totals } from '../data/openSource.js'
+import { mergedSearchUrl, mergedTotal, prFeed } from '../data/openSource.js'
 
 const VISIBLE_ROWS = 4
 const EVERY_MS = 2800
@@ -100,7 +100,7 @@ export default function PRFeed() {
       {/* Footer */}
       <div className="flex flex-wrap items-center justify-between gap-x-4 border-t border-white/[0.07] px-5 py-1.5 text-sm">
         <p className="text-fog">
-          <span className="font-semibold text-snow">{totals.merged}</span> pull requests merged
+          <span className="font-semibold text-snow">{mergedTotal}</span> pull requests merged
         </p>
         <a
           href={mergedSearchUrl}

@@ -1,12 +1,12 @@
 import {
   CalendarDays, Camera, Check, ChevronDown, IndianRupee, Mic, Navigation, Phone, Smile, Users, Video,
 } from 'lucide-react'
-import { featuredProjects } from '../data/projects.js'
+import { featuredProjects, moreProjects } from '../data/projects.js'
 import { WhatsAppIcon } from './BrandIcons.jsx'
 import BrowserFrame from './BrowserFrame.jsx'
 
 // Pictures for the service cards: photos with small mock-ups of what I build on top.
-// Decorative, so screen readers skip them. Dishes, prices and times are just examples.
+// Decorative, so screen readers skip them. Dishes, prices, times and amounts are just examples.
 // The @xl: classes are for the wide cards. They look at the card's width, not the screen's.
 export default function ServiceArt({ type, className = '' }) {
   const Art = arts[type]
@@ -46,8 +46,9 @@ const updates = [
   { Icon: Check, text: 'Everything works', note: 'Monthly check' },
 ]
 
-const railblock = featuredProjects.find((p) => p.id === 'railblock-ai')
 const spendlens = featuredProjects.find((p) => p.id === 'spendlens')
+const aiTutor = moreProjects.find((p) => p.id === 'ai-tutor')
+const spendlensReview = { src: '/work/spendlens-review', width: 928, height: 580, alt: '' }
 
 const arts = {
   // cafe website on a laptop and a phone
@@ -244,13 +245,12 @@ const arts = {
   dash: () => (
     <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_0%,#312e81_0%,#0f172a_45%,#09090b_90%)] [perspective:1200px]">
       <BrowserFrame
-        url={spendlens.live}
-        image={spendlens.image}
-        className="absolute top-12 left-[46%] hidden w-[50%] [transform:rotateY(-16deg)] transition-transform duration-500 group-hover:[transform:rotateY(-10deg)] @xl:block"
+        image={aiTutor.image}
+        className="absolute top-12 left-[55%] hidden w-[48%] [transform:rotateY(-16deg)] transition-transform duration-500 group-hover:[transform:rotateY(-10deg)] @xl:block"
       />
       <BrowserFrame
-        url={railblock.live}
-        image={railblock.image}
+        url={spendlens.live}
+        image={spendlensReview}
         className="absolute top-7 left-5 w-[92%] [transform:rotateY(12deg)] transition-transform duration-500 group-hover:[transform:rotateY(6deg)] @xl:left-9 @xl:w-[54%]"
       />
     </div>
