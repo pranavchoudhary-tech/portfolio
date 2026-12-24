@@ -36,6 +36,7 @@ Anything left empty in the data files is hidden on the live site. In dev it show
   ```
 
 - Photos in `public/photos/` are from Unsplash and free to use: [cafe](https://unsplash.com/photos/m5D5dHWHfSk), [dosa](https://unsplash.com/photos/5oF7d_hPJG4), [coffee](https://unsplash.com/photos/g-zMHMFV79c), [paneer](https://unsplash.com/photos/vgTntT8PmIM), [shop](https://unsplash.com/photos/XftaE9DAJqE), [table](https://unsplash.com/photos/5JwBbnyZzfc), [bakery](https://unsplash.com/photos/go3DT3PpIw4).
+- `public/preview.jpg` (1200x630) is the picture people see when the link is shared. Its tag in `index.html` has the full address, so change that if the site gets its own domain.
 - `public/play/shadow-descent.html` is a copy of the game from the [Campfire-Hackathon](https://github.com/pranavchoudhary-tech/Campfire-Hackathon) repo. Copy it over again if the game changes.
 - Netlify's free plan puts a badge in the bottom right corner. The footer, mobile menu and WhatsApp button leave room for it.
 - Animations respect the reduced motion setting, and the PR feed can be paused.
@@ -52,4 +53,4 @@ Netlify's free plan works, but Vercel's Hobby plan is for non-commercial use onl
 - [ ] Mini Drone: add it to `projects.js` once there is a repo, photo or video to link to
 - [ ] WorldQuant summary
 - [ ] openSUSE talk title
-- [ ] `og:image` and a sitemap once there's a domain
+- [ ] A sitemap once there's a domain
