@@ -22,7 +22,6 @@ export const featuredProjects = [
     },
     live: 'https://spendlens-cyan.vercel.app',
     repo: 'https://github.com/pranavchoudhary-tech/spendlens',
-    glow: '#2dd4bf',
   },
 ]
 

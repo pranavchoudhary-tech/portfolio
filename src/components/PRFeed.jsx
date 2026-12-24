@@ -35,17 +35,17 @@ export default function PRFeed() {
       onPointerLeave={() => setHolding(false)}
       onFocus={() => setHolding(true)}
       onBlur={() => setHolding(false)}
-      className="relative rounded-[22px] border border-white/10 bg-night-2/80 shadow-[0_40px_120px_-40px_rgb(0_0_0/0.9)] backdrop-blur-xl"
+      className="relative rounded-[22px] border border-main/10 bg-card"
     >
       {/* Title bar */}
-      <div className="flex items-center gap-3 border-b border-white/[0.07] px-4 py-3">
+      <div className="flex items-center gap-3 border-b border-main/[0.07] px-4 py-3">
         <span aria-hidden="true" className="flex gap-1.5">
           <span className="size-2.5 rounded-full bg-[#ff5f57]/80" />
           <span className="size-2.5 rounded-full bg-[#febc2e]/80" />
           <span className="size-2.5 rounded-full bg-[#28c840]/80" />
         </span>
-        <p className="min-w-0 flex-1 truncate font-mono text-xs text-fog">
-          ~/open-source <span className="text-white/25">—</span> git log --merged
+        <p className="min-w-0 flex-1 truncate font-mono text-xs text-soft">
+          ~/open-source <span className="text-main/25">—</span> git log --merged
         </p>
         {!reduceMotion && (
           <button
@@ -53,7 +53,7 @@ export default function PRFeed() {
             onClick={() => setPaused((p) => !p)}
             aria-pressed={paused}
             aria-label={paused ? 'Play the pull request feed' : 'Pause the pull request feed'}
-            className="-my-2 grid size-11 place-items-center rounded-md text-fog transition-colors hover:bg-white/10 hover:text-snow"
+            className="-my-2 grid size-11 place-items-center rounded-md text-soft transition-colors hover:bg-main/10 hover:text-main"
           >
             {paused ? <Play className="size-3.5" aria-hidden="true" /> : <Pause className="size-3.5" aria-hidden="true" />}
           </button>
@@ -76,20 +76,20 @@ export default function PRFeed() {
                 href={pr.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group block h-[89px] rounded-xl px-3 py-3 transition-colors hover:bg-white/[0.04]"
+                className="group block h-[89px] rounded-xl px-3 py-3 transition-colors hover:bg-main/[0.04]"
               >
                 <span className="flex items-center gap-2 text-xs">
-                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-violet/15 px-2 py-0.5 font-medium text-violet">
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-merged/15 px-2 py-0.5 font-medium text-merged">
                     <GitMerge className="size-3" aria-hidden="true" /> Merged
                   </span>
-                  <span className="truncate font-mono text-fog">{pr.repo}</span>
-                  <span className="shrink-0 font-mono text-white/35">#{pr.number}</span>
+                  <span className="truncate font-mono text-soft">{pr.repo}</span>
+                  <span className="shrink-0 font-mono text-main/65">#{pr.number}</span>
                   <ArrowUpRight
                     aria-hidden="true"
-                    className="ml-auto size-3.5 shrink-0 text-fog opacity-0 transition-opacity group-hover:opacity-100"
+                    className="ml-auto size-3.5 shrink-0 text-soft opacity-0 transition-opacity group-hover:opacity-100"
                   />
                 </span>
-                <span className="mt-2 line-clamp-2 block text-[15px] leading-snug text-snow">{pr.title}</span>
+                <span className="mt-2 line-clamp-2 block text-[15px] leading-snug text-main">{pr.title}</span>
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
             </motion.li>
@@ -98,15 +98,15 @@ export default function PRFeed() {
       </ol>
 
       {/* Footer */}
-      <div className="flex flex-wrap items-center justify-between gap-x-4 border-t border-white/[0.07] px-5 py-1.5 text-sm">
-        <p className="text-fog">
-          <span className="font-semibold text-snow">{mergedTotal}</span> pull requests merged
+      <div className="flex flex-wrap items-center justify-between gap-x-4 border-t border-main/[0.07] px-5 py-1.5 text-sm">
+        <p className="text-soft">
+          <span className="font-semibold text-main">{mergedTotal}</span> pull requests merged
         </p>
         <a
           href={mergedSearchUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-11 items-center gap-1 font-medium text-lime hover:underline"
+          className="inline-flex min-h-11 items-center gap-1 font-medium text-accent hover:underline"
         >
           Check them on GitHub <ArrowUpRight className="size-3.5" aria-hidden="true" />
           <span className="sr-only"> (opens in a new tab)</span>

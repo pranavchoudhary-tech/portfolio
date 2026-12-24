@@ -12,14 +12,14 @@ export default function ServiceArt({ type, className = '' }) {
   const Art = arts[type]
   if (!Art) return null
   return (
-    <div aria-hidden="true" className={`@container relative overflow-hidden bg-ink select-none ${className}`}>
+    <div aria-hidden="true" className={`@container relative overflow-hidden bg-moss text-ink select-none ${className}`}>
       <Art />
     </div>
   )
 }
 
 // Fills its parent. src has no extension, same as Picture.jsx
-function Photo({ src, className = '' }) {
+export function Photo({ src, className = '' }) {
   return (
     <picture>
       <source srcSet={`${src}.avif`} type="image/avif" />
@@ -80,7 +80,7 @@ const arts = {
               <br />
               good coffee.
             </p>
-            <span className="mt-4 inline-block rounded-full bg-lime px-3.5 py-1.5 text-[11px] font-semibold text-ink">See the menu</span>
+            <span className="mt-4 inline-block rounded-full bg-forest px-3.5 py-1.5 text-[11px] font-semibold text-white">See the menu</span>
           </div>
         </div>
       </div>
@@ -233,7 +233,7 @@ const arts = {
         ))}
         <span className="mt-2 grid grid-cols-3 gap-1.5 text-center">
           <span className="rounded-lg bg-ink/[0.06] py-1.5">7:00</span>
-          <span className="rounded-lg bg-lime py-1.5 font-semibold">7:30</span>
+          <span className="rounded-lg bg-forest py-1.5 font-semibold text-white">7:30</span>
           <span className="rounded-lg bg-ink/[0.06] py-1.5">8:00</span>
         </span>
         <span className="mt-2.5 block rounded-full bg-ink py-2 text-center font-semibold text-white">Book now</span>
@@ -243,7 +243,7 @@ const arts = {
 
   // my own projects, only the first one on narrow cards
   dash: () => (
-    <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_0%,#312e81_0%,#0f172a_45%,#09090b_90%)] [perspective:1200px]">
+    <div className="absolute inset-0 [perspective:1200px]">
       <BrowserFrame
         image={aiTutor.image}
         className="absolute top-12 left-[55%] hidden w-[48%] [transform:rotateY(-16deg)] transition-transform duration-500 group-hover:[transform:rotateY(-10deg)] @xl:block"
@@ -263,7 +263,7 @@ const arts = {
       <div className="absolute inset-x-4 bottom-4 max-w-80 space-y-1.5 text-ink">
         {updates.map(({ Icon, text, note }) => (
           <div key={text} className="flex items-center gap-2.5 rounded-xl bg-white/90 p-1.5 pr-3.5 text-xs shadow-lg backdrop-blur-md">
-            <span className="grid size-7 place-items-center rounded-lg bg-lime">
+            <span className="grid size-7 place-items-center rounded-lg bg-forest text-white">
               <Icon className="size-3.5" />
             </span>
             <span className="flex-1 font-semibold">{text}</span>

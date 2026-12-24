@@ -15,7 +15,7 @@ const sectionIds = ['services', 'work', 'process', 'pricing', 'faq', 'open-sourc
 export function Logo({ onClick }) {
   return (
     <Link to="/" onClick={onClick} className="flex items-center gap-2.5 rounded-full pr-2 font-semibold tracking-tight whitespace-nowrap">
-      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-lime text-sm font-bold text-ink">
+      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-sm font-bold text-on-accent">
         {profile.initials}
       </span>
       {/* no room for the name next to the buttons on very narrow phones */}
@@ -59,10 +59,10 @@ export default function Navbar() {
   const solid = scrolled || open
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
+    <header className={`fixed inset-x-0 top-0 z-50 px-3 pt-3 text-main sm:px-5 sm:pt-4 ${solid ? 'tone-white' : 'tone-green'}`}>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-lime focus:px-4 focus:py-2 focus:text-ink"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-on-accent"
       >
         Skip to content
       </a>
@@ -71,7 +71,7 @@ export default function Navbar() {
         aria-label="Main"
         className={`mx-auto flex h-14 max-w-[1240px] items-center gap-3 rounded-full border px-2 transition-[background-color,border-color,box-shadow] duration-300 ${
           solid
-            ? 'border-white/10 bg-night/90 shadow-[0_12px_40px_-12px_rgb(0_0_0/0.7)] backdrop-blur-xl'
+            ? 'border-main/10 bg-page shadow-[0_12px_32px_-16px_rgb(10_42_32/0.35)]'
             : 'border-transparent'
         }`}
       >
@@ -84,14 +84,14 @@ export default function Navbar() {
                 to={`/#${link.id}`}
                 aria-current={active === link.id ? 'location' : undefined}
                 className={`relative isolate block rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
-                  active === link.id ? 'text-snow' : 'text-fog hover:text-snow'
+                  active === link.id ? 'text-main' : 'text-soft hover:text-main'
                 }`}
               >
                 {/* active pill, animated between links with layoutId */}
                 {active === link.id && (
                   <motion.span
                     layoutId="nav-pill"
-                    className="absolute inset-0 -z-10 rounded-full bg-white/[0.09]"
+                    className="absolute inset-0 -z-10 rounded-full bg-main/[0.09]"
                     transition={{ type: 'spring', bounce: 0.2, duration: 0.5 }}
                   />
                 )}
@@ -127,7 +127,7 @@ export default function Navbar() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}
-            className="grid size-11 place-items-center rounded-full border border-white/15 text-snow transition-colors hover:bg-white/10 lg:hidden"
+            className="grid size-11 place-items-center rounded-full border border-main/15 text-main transition-colors hover:bg-main/10 lg:hidden"
           >
             {open ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
           </button>
@@ -153,7 +153,7 @@ function MobileMenu({ onNavigate }) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.2 }}
-      className="fixed inset-0 -z-10 overflow-y-auto bg-night/95 backdrop-blur-xl lg:hidden"
+      className="tone-white fixed inset-0 -z-10 overflow-y-auto bg-page text-main lg:hidden"
     >
       {/* pb-20 keeps the buttons clear of the Netlify badge */}
       <div className="flex min-h-full flex-col justify-between px-6 pt-24 pb-20">
@@ -169,9 +169,9 @@ function MobileMenu({ onNavigate }) {
                 ref={i === 0 ? firstLink : undefined}
                 to={`/#${link.id}`}
                 onClick={onNavigate}
-                className="flex items-baseline gap-4 border-b border-white/[0.07] py-4 text-3xl font-semibold tracking-tight"
+                className="flex items-baseline gap-4 border-b border-main/[0.07] py-4 text-3xl font-semibold tracking-tight"
               >
-                <span className="font-mono text-xs text-fog">0{i + 1}</span>
+                <span className="font-mono text-xs text-soft">0{i + 1}</span>
                 {link.label}
               </Link>
             </motion.li>
@@ -183,7 +183,7 @@ function MobileMenu({ onNavigate }) {
               <WhatsAppIcon className="size-5" /> Chat on WhatsApp
             </Button>
           )}
-          <Button to="/#contact" onClick={onNavigate} variant={whatsapp ? 'ghost' : 'primary'} arrow>
+          <Button to="/#contact" onClick={onNavigate} variant={whatsapp ? 'outline' : 'primary'} arrow>
             Send a message
           </Button>
         </div>

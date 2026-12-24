@@ -30,24 +30,19 @@ export default function Contact() {
   ]
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="grain relative isolate overflow-hidden py-24 sm:py-32">
-      <div aria-hidden="true" className="absolute inset-0 -z-10">
-        <div className="absolute -bottom-56 left-1/2 h-[520px] w-[min(1000px,140vw)] -translate-x-1/2 rounded-full bg-lime/[0.1] blur-[140px]" />
-        <div className="absolute -top-40 -left-40 size-[420px] rounded-full bg-violet/[0.1] blur-[130px]" />
-      </div>
-
+    <section id="contact" aria-labelledby="contact-title" className="tone-sage bg-page py-24 text-main sm:py-32">
       <Container className="grid gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
         <Reveal>
           <Eyebrow>Contact</Eyebrow>
           <h2 id="contact-title" className="mt-5 text-[clamp(2.5rem,6vw,4.75rem)] font-bold">
-            Have a project in mind? <em className="text-lime">Let's talk.</em>
+            Have a project in mind? <em className="text-accent">Let's talk.</em>
           </h2>
-          <p className="mt-6 max-w-lg text-lg text-fog">
-            <span className="font-medium text-snow">Business owners:</span> tell me about your business and I'll suggest
+          <p className="mt-6 max-w-lg text-lg text-soft">
+            <span className="font-medium text-main">Business owners:</span> tell me about your business and I'll suggest
             the website that fits.
           </p>
-          <p className="mt-3 max-w-lg text-lg text-fog">
-            <span className="font-medium text-snow">Recruiters and developers:</span> I'd love to hear about roles,
+          <p className="mt-3 max-w-lg text-lg text-soft">
+            <span className="font-medium text-main">Recruiters and developers:</span> I'd love to hear about roles,
             internships and open-source work.
           </p>
 
@@ -58,37 +53,37 @@ export default function Contact() {
               </Button>
             )}
             {email && (
-              <Button href={`mailto:${email}`} variant="ghost">
+              <Button href={`mailto:${email}`} variant="outline">
                 <Mail className="size-5" aria-hidden="true" /> Email me
               </Button>
             )}
           </div>
 
-          <ul className="mt-10 border-t border-white/[0.07]">
+          <ul className="mt-10 border-t border-main/[0.07]">
             {methods.map(({ key, label, Icon, value, href, text }) =>
               value ? (
-                <li key={key} className="border-b border-white/[0.07]">
+                <li key={key} className="border-b border-main/[0.07]">
                   <a
                     href={href}
                     {...(href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}
                     className="group flex items-center gap-4 py-4"
                   >
-                    <span className="grid size-10 shrink-0 place-items-center rounded-full border border-white/10 text-fog transition-colors group-hover:border-lime/50 group-hover:text-lime">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-full border border-main/10 text-soft transition-colors group-hover:border-accent/50 group-hover:text-accent">
                       <Icon className="size-4" aria-hidden="true" />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block text-xs text-fog">{label}</span>
+                      <span className="block text-xs text-soft">{label}</span>
                       <span className="block truncate font-medium">{text}</span>
                     </span>
                     <ArrowUpRight
                       aria-hidden="true"
-                      className="size-4 shrink-0 text-fog transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-lime"
+                      className="size-4 shrink-0 text-soft transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
                     />
                     {href.startsWith('http') && <span className="sr-only"> (opens in a new tab)</span>}
                   </a>
                 </li>
               ) : (
-                <li key={key} className="border-b border-white/[0.07] py-4">
+                <li key={key} className="border-b border-main/[0.07] py-4">
                   <Placeholder>TODO: {label} (data/profile.js)</Placeholder>
                 </li>
               ),

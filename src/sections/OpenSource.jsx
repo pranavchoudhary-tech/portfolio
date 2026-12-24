@@ -1,4 +1,4 @@
-import { ArrowUpRight, GitMerge, GitPullRequest, Mic } from 'lucide-react'
+import { ArrowUpRight, GitMerge, GitPullRequest } from 'lucide-react'
 import { contributions, mergedSearchUrl, mergedTotal, repoPullsUrl } from '../data/openSource.js'
 import { achievements } from '../data/achievements.js'
 import Placeholder from '../components/Placeholder.jsx'
@@ -12,6 +12,7 @@ export default function OpenSource() {
   return (
     <Section
       id="open-source"
+      tone="green"
       eyebrow="Open source"
       title={
         <>
@@ -37,14 +38,14 @@ export default function OpenSource() {
 
 function TotalsCard() {
   return (
-    <Reveal className="spotlight flex flex-col justify-between overflow-hidden rounded-3xl border border-lime/20 bg-night-2 bg-[radial-gradient(120%_70%_at_0%_0%,rgb(196_248_42/0.16),transparent_60%)] p-7 sm:p-8 md:col-span-2 lg:col-span-1 lg:row-span-2">
+    <Reveal className="tone-sage flex flex-col justify-between rounded-3xl bg-page p-7 text-main sm:p-8 md:col-span-2 lg:col-span-1 lg:row-span-2">
       <div>
-        <GitMerge className="size-7 text-lime" aria-hidden="true" />
+        <GitMerge className="size-7 text-accent" aria-hidden="true" />
         <p className="mt-10 text-7xl leading-none font-bold tracking-tighter sm:text-8xl">
           {mergedTotal}
         </p>
-        <p className="mt-3 text-lg text-snow">pull requests merged into open source</p>
-        <p className="mt-6 text-fog">
+        <p className="mt-3 text-lg">pull requests merged into open source</p>
+        <p className="mt-6 text-soft">
           All of them in projects run by other communities, from CPython to Kubernetes.
         </p>
       </div>
@@ -52,7 +53,7 @@ function TotalsCard() {
         href={mergedSearchUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-8 inline-flex min-h-11 items-center gap-1.5 font-medium text-lime hover:underline"
+        className="mt-8 inline-flex min-h-11 items-center gap-1.5 font-medium text-accent hover:underline"
       >
         See every one on GitHub <ArrowUpRight className="size-4" aria-hidden="true" />
         <span className="sr-only"> (opens in a new tab)</span>
@@ -64,23 +65,23 @@ function TotalsCard() {
 function ContributionCard({ project, delay }) {
   const { name, repo, count, text, highlight } = project
   return (
-    <Reveal as="article" delay={delay} className="spotlight flex flex-col rounded-3xl border border-white/10 bg-night-2 p-6">
+    <Reveal as="article" delay={delay} className="flex flex-col rounded-3xl border border-main/10 bg-card p-6">
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <p className="truncate font-mono text-xs text-fog">{repo}</p>
+          <p className="truncate font-mono text-xs text-soft">{repo}</p>
           <h3 className="mt-1.5 text-xl font-semibold tracking-tight">{name}</h3>
         </div>
         <p className="shrink-0 text-right leading-none">
-          <span className="block text-4xl font-bold tracking-tighter text-lime">{count}</span>
-          <span className="mt-1 block text-xs text-fog">merged</span>
+          <span className="block text-4xl font-bold tracking-tighter text-accent">{count}</span>
+          <span className="mt-1 block text-xs text-soft">merged</span>
         </p>
       </div>
-      <p className="mt-4 text-[15px] text-fog">{text}</p>
+      <p className="mt-4 text-[15px] text-soft">{text}</p>
       <div className="mt-auto flex flex-col gap-1 pt-5 text-sm">
         {highlight && (
-          <a href={highlight.url} target="_blank" rel="noopener noreferrer" className="group/pr flex gap-2 text-snow/90">
-            <GitPullRequest className="mt-0.5 size-4 shrink-0 text-violet" aria-hidden="true" />
-            <span className="underline decoration-white/20 underline-offset-4 transition-colors group-hover/pr:decoration-lime">
+          <a href={highlight.url} target="_blank" rel="noopener noreferrer" className="group/pr flex gap-2 text-main/90">
+            <GitPullRequest className="mt-0.5 size-4 shrink-0 text-merged" aria-hidden="true" />
+            <span className="underline decoration-main/20 underline-offset-4 transition-colors group-hover/pr:decoration-accent">
               {highlight.title}
             </span>
             <span className="sr-only"> (opens in a new tab)</span>
@@ -90,7 +91,7 @@ function ContributionCard({ project, delay }) {
           href={repoPullsUrl(repo)}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-11 items-center gap-1 font-medium text-lime hover:underline"
+          className="inline-flex min-h-11 items-center gap-1 font-medium text-accent hover:underline"
         >
           View pull requests <ArrowUpRight className="size-3.5" aria-hidden="true" />
           <span className="sr-only"> in {name} (opens in a new tab)</span>
@@ -102,20 +103,15 @@ function ContributionCard({ project, delay }) {
 
 function TalkBanner() {
   return (
-    <Reveal className="spotlight flex flex-col justify-center gap-6 overflow-hidden rounded-3xl border border-white/10 bg-night-2 p-6 sm:p-8">
-      <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-lime text-ink">
-        <Mic className="size-6" aria-hidden="true" />
-      </span>
-      <div>
-        <p className="font-mono text-xs tracking-[0.18em] text-lime uppercase">On stage · {talk.place}</p>
-        <h3 className="mt-2 text-2xl font-semibold tracking-tight">{talk.title}</h3>
-        {talk.talk ? (
-          <p className="mt-1.5 text-snow/90">“{talk.talk}”</p>
-        ) : (
-          <Placeholder className="mt-2">TODO: talk title (data/achievements.js)</Placeholder>
-        )}
-        <p className="mt-1.5 text-fog">{talk.text}</p>
-      </div>
+    <Reveal className="flex flex-col items-start justify-center rounded-3xl border border-main/10 bg-card p-6 sm:p-8">
+      <p className="font-mono text-xs tracking-[0.18em] text-accent uppercase">On stage · {talk.place}</p>
+      <h3 className="mt-2 text-2xl font-semibold tracking-tight">{talk.title}</h3>
+      {talk.talk ? (
+        <p className="mt-1.5 text-main/90">“{talk.talk}”</p>
+      ) : (
+        <Placeholder className="mt-2">TODO: talk title (data/achievements.js)</Placeholder>
+      )}
+      <p className="mt-1.5 text-soft">{talk.text}</p>
     </Reveal>
   )
 }

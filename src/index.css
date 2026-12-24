@@ -1,55 +1,76 @@
 @import "tailwindcss";
 
-/* Theme tokens. Tailwind generates bg-lime, text-lime etc. from these. */
 @theme {
   --font-sans: "Schibsted Grotesk Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   /* only for the <em> accents in headings */
   --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
   --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
 
-  /* dark */
-  --color-night: #09090b;    /* page background */
-  --color-night-2: #101013;  /* raised panels */
-  --color-night-3: #17171c;  /* cards and inputs */
-  --color-line: #27272d;     /* borders on dark */
-  --color-snow: #f4f4f5;     /* main text on dark */
-  --color-fog: #a1a1aa;      /* secondary text on dark (7.7:1 contrast) */
+  --color-forest: #0f3d2e;
+  --color-sage: #bed2c3;
+  --color-pink: #ffb0c6;
+  --color-merged: #e2c9ff;  /* "merged" badges, like GitHub's */
 
-  /* light "paper" panel */
-  --color-paper: #f3f1ec;
-  --color-paper-2: #e8e5dd;
-  --color-ink: #0c0c0e;      /* text on paper */
-  --color-stone: #57534e;    /* secondary text on paper (6.7:1 contrast) */
-
-  /* Accents */
-  --color-lime: #c4f82a;      /* main accent */
-  --color-lime-deep: #3f6212; /* lime is too light for text on paper */
-  --color-violet: #a78bfa;    /* "merged" badges, like GitHub's */
+  /* the little phone and browser screens in the service pictures */
+  --color-moss: #93b39d;    /* backdrop */
+  --color-ink: #17181c;
+  --color-stone: #595b63;
 
   --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
-  --animate-float: float 9s ease-in-out infinite;
   --animate-ping-slow: ping-slow 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
 
   @keyframes marquee {
     to { transform: translateX(-50%); }
-  }
-  @keyframes float {
-    50% { transform: translate3d(0, -18px, 0); }
   }
   @keyframes ping-slow {
     75%, 100% { transform: scale(2.4); opacity: 0; }
   }
 }
 
+/*
+  These depend on the section's tone, so the same card or button works on any
+  background. The values are in the .tone-* classes below.
+*/
+@theme inline {
+  --color-page: var(--page);            /* section background */
+  --color-card: var(--card);
+  --color-main: var(--main);            /* text */
+  --color-soft: var(--soft);            /* secondary text */
+  --color-accent: var(--accent);        /* buttons, links, ticks */
+  --color-on-accent: var(--on-accent);  /* text on buttons */
+}
+
 @layer base {
+  /* light tones, white is the default */
+  :root, .tone-white, .tone-pale, .tone-sage {
+    --page: #fff;
+    --card: #fff;
+    --main: #0f2a20;
+    --soft: #3d5548;
+    --accent: var(--color-forest);
+    --on-accent: #fff;
+  }
+  .tone-pale { --page: #e6eee8; }
+  .tone-sage { --page: var(--color-sage); }
+
+  /* dark tones, deep is for the footer */
+  .tone-green, .tone-deep {
+    --page: var(--color-forest);
+    --card: #174b39;
+    --main: #fff5f6;
+    --soft: #bfd4c9;
+    --accent: var(--color-pink);
+    --on-accent: var(--color-forest);
+  }
+  .tone-deep { --page: #0a2a20; }
+
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 6rem; /* keeps section titles clear of the floating header */
-    background: var(--color-night);
-    color-scheme: dark; /* dark scrollbars and form controls */
+    background: var(--color-forest); /* shows when you scroll past the top */
   }
   body {
-    @apply bg-night text-snow font-sans antialiased;
+    @apply bg-page text-main font-sans antialiased;
     font-size: 17px;
     line-height: 1.6;
   }
@@ -71,17 +92,18 @@
     text-wrap: pretty;
   }
   ::selection {
-    background: var(--color-lime);
-    color: var(--color-ink);
+    background: var(--accent);
+    color: var(--on-accent);
   }
   :focus-visible {
-    outline: 2px solid var(--color-lime);
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
     border-radius: 8px;
   }
-  /* lime outlines are invisible on paper */
-  .on-paper :focus-visible {
-    outline-color: var(--color-ink);
+  /* own arrow, the browser's one sits right on the border */
+  select {
+    appearance: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%233d5548' stroke-width='1.5'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 0.9rem center / 1rem;
   }
   /*
     Grids without grid-cols-* get one column that can shrink, so long words
@@ -92,55 +114,9 @@
   }
 }
 
-/* faint grid behind the hero */
-@utility bg-grid {
-  background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
-  background-size: 72px 72px;
-}
-
 /* fade out towards the edges */
-@utility fade-radial {
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 20%, transparent 75%);
-}
 @utility fade-x {
   mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
-}
-
-/* grain overlay, hides banding in dark gradients */
-@utility grain {
-  position: relative;
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.05;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-}
-
-/*
-  Glow that follows the mouse. --x/--y come from SpotlightEffect.jsx;
-  isolation and z-index -1 keep it above the card background but under the text.
-*/
-@utility spotlight {
-  position: relative;
-  isolation: isolate;
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), var(--glow, rgb(196 248 42 / 0.1)), transparent 45%);
-    opacity: 0;
-    transition: opacity 0.3s;
-  }
-  &:hover::before {
-    opacity: 1;
-  }
 }
 
 /* reduced motion */

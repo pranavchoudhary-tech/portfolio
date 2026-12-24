@@ -22,7 +22,7 @@ export default function Work() {
       intro="Open the live sites, play the game or watch the demo. The code for every one is on GitHub."
       aside={
         profile.contact.github && (
-          <Button href={profile.contact.github} variant="ghost" arrow>
+          <Button href={profile.contact.github} variant="outline" arrow>
             <GitHubIcon className="size-4" /> All my code
           </Button>
         )
@@ -39,39 +39,31 @@ export default function Work() {
 }
 
 function ProjectCard({ project }) {
-  const { id, title, category, context, summary, built, stack, image, live, repo, glow } = project
+  const { id, title, category, context, summary, built, stack, image, live, repo } = project
 
   return (
     <article
       aria-labelledby={`${id}-title`}
-      className="spotlight overflow-hidden rounded-[28px] border border-white/10 bg-night-2 p-5 sm:p-8 lg:p-10"
-      style={{ '--glow': `${glow}22` }}
+      className="rounded-[28px] border border-main/10 bg-card p-5 sm:p-8 lg:p-10"
     >
-      {/* glow in the project's colour */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-48 -right-40 size-[460px] rounded-full opacity-20 blur-[120px]"
-        style={{ background: glow }}
-      />
-
-      <div className="relative grid items-center gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
+      <div className="grid items-center gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
         <div className="lg:order-last">
           <BrowserFrame url={live} image={image} />
         </div>
 
         <div>
-          <p className="font-mono text-xs tracking-[0.18em] text-fog uppercase">{category}</p>
+          <p className="font-mono text-xs tracking-[0.18em] text-soft uppercase">{category}</p>
           <h3 id={`${id}-title`} className="mt-4 text-3xl font-bold sm:text-4xl">
             {title}
           </h3>
-          <p className="mt-2.5 text-sm text-fog">{context}</p>
-          <p className="mt-5 leading-relaxed text-fog">{summary}</p>
+          <p className="mt-2.5 text-sm text-soft">{context}</p>
+          <p className="mt-5 leading-relaxed text-soft">{summary}</p>
 
-          <p className="mt-6 text-sm font-semibold text-snow">What I built</p>
+          <p className="mt-6 text-sm font-semibold text-main">What I built</p>
           <ul className="mt-3 space-y-2">
             {built.map((item) => (
-              <li key={item} className="flex gap-3 text-[15px] leading-snug text-snow/85">
-                <Check className="mt-0.5 size-4 shrink-0 text-lime" aria-hidden="true" />
+              <li key={item} className="flex gap-3 text-[15px] leading-snug text-main/85">
+                <Check className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden="true" />
                 {item}
               </li>
             ))}
@@ -79,7 +71,7 @@ function ProjectCard({ project }) {
 
           <ul aria-label="Built with" className="mt-6 flex flex-wrap gap-2">
             {stack.map((tech) => (
-              <li key={tech} className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-mono text-xs text-fog">
+              <li key={tech} className="rounded-full border border-main/10 bg-main/[0.03] px-3 py-1 font-mono text-xs text-soft">
                 {tech}
               </li>
             ))}
@@ -92,7 +84,7 @@ function ProjectCard({ project }) {
               </Button>
             )}
             {repo && (
-              <Button href={repo} size="sm" variant="ghost">
+              <Button href={repo} size="sm" variant="outline">
                 <GitHubIcon className="size-4" /> Code
               </Button>
             )}
@@ -115,18 +107,18 @@ function MoreProjects() {
             as="li"
             key={project.id}
             delay={i * 0.08}
-            className="spotlight group flex flex-col rounded-3xl border border-white/10 bg-night-2 p-3.5"
+            className="group flex flex-col rounded-3xl border border-main/10 bg-card p-3.5"
           >
-            <div className="overflow-hidden rounded-xl border border-white/10">
+            <div className="overflow-hidden rounded-xl border border-main/10">
               <Picture {...project.image} className="transition-transform duration-700 group-hover:scale-[1.04]" />
             </div>
             <div className="flex flex-1 flex-col px-2.5 pt-5 pb-2">
-              <p className="font-mono text-xs tracking-[0.18em] text-fog uppercase">{project.category}</p>
+              <p className="font-mono text-xs tracking-[0.18em] text-soft uppercase">{project.category}</p>
               <h4 className="mt-2 text-xl font-semibold tracking-tight">{project.title}</h4>
-              <p className="mt-2 text-[15px] text-fog">{project.summary}</p>
+              <p className="mt-2 text-[15px] text-soft">{project.summary}</p>
               <ul aria-label="Built with" className="mt-4 flex flex-wrap gap-2">
                 {project.stack.map((tech) => (
-                  <li key={tech} className="rounded-full border border-white/10 px-2.5 py-0.5 font-mono text-xs text-fog">
+                  <li key={tech} className="rounded-full border border-main/10 px-2.5 py-0.5 font-mono text-xs text-soft">
                     {tech}
                   </li>
                 ))}
@@ -146,7 +138,7 @@ function MoreProjects() {
 
 function TextLink({ href, children }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 text-lime hover:underline">
+    <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 text-accent hover:underline">
       {children} <ArrowUpRight className="size-3.5" aria-hidden="true" />
       <span className="sr-only"> (opens in a new tab)</span>
     </a>

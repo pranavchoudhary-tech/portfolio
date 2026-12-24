@@ -21,7 +21,7 @@ The content is all in `src/data/`, so most updates don't touch the components:
 - `experience.js`, `achievements.js`, `skills.js`
 - `services.js`, `process.js`, `pricing.js`, `faq.js`
 
-Sections are in `src/sections/` in page order, and shared pieces are in `src/components/`. Colours and fonts are theme tokens at the top of `src/index.css`.
+Sections are in `src/sections/` in page order, and shared pieces are in `src/components/`. Colours and fonts are at the top of `src/index.css`. Each section gets a tone (`tone-green`, `tone-sage`, `tone-pale` or plain white), and the cards, text and buttons inside pick up the right colours from it.
 
 Anything left empty in the data files is hidden on the live site. In dev it shows up as a dashed TODO note instead.
 

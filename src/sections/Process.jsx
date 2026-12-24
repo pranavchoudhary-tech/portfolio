@@ -6,7 +6,6 @@ export default function Process() {
   return (
     <Section
       id="process"
-      tone="paper"
       eyebrow="How it works"
       title={
         <>
@@ -17,12 +16,10 @@ export default function Process() {
     >
       <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {steps.map((step, i) => (
-          <Reveal as="li" key={step.title} delay={i * 0.08} className="rounded-3xl border border-ink/[0.08] bg-white/70 p-6">
-            <span className="grid size-14 place-items-center rounded-2xl bg-ink font-mono text-lg font-semibold text-lime">
-              {String(i + 1).padStart(2, '0')}
-            </span>
-            <h3 className="mt-6 text-xl font-semibold tracking-tight">{step.title}</h3>
-            <p className="mt-2 text-stone">{step.text}</p>
+          <Reveal as="li" key={step.title} delay={i * 0.08} className="rounded-3xl border border-main/10 bg-card p-6">
+            <span className="block text-5xl leading-none font-bold tracking-tighter text-accent">{i + 1}</span>
+            <h3 className="mt-8 text-xl font-semibold tracking-tight">{step.title}</h3>
+            <p className="mt-2 text-soft">{step.text}</p>
           </Reveal>
         ))}
       </ol>

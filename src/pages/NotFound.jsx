@@ -9,16 +9,13 @@ export default function NotFound() {
   return (
     <>
       <Navbar />
-      <main id="main" className="grain relative isolate overflow-hidden pt-44 pb-32">
-        <div aria-hidden="true" className="absolute inset-0 -z-10">
-          <div className="bg-grid fade-radial absolute inset-0" />
-        </div>
+      <main id="main" className="tone-green bg-page pt-44 pb-32 text-main">
         <Container>
-          <p className="font-mono text-sm text-lime">Error 404</p>
+          <p className="font-mono text-sm text-accent">Error 404</p>
           <h1 className="mt-4 text-[clamp(2.75rem,7vw,5rem)] font-bold">
-            This page doesn't <em className="text-lime">exist</em>.
+            This page doesn't <em className="text-accent">exist</em>.
           </h1>
-          <p className="mt-5 max-w-lg text-lg text-fog">The link may be old or mistyped. Everything lives on the home page.</p>
+          <p className="mt-5 max-w-lg text-lg text-soft">The link may be old or mistyped. Everything lives on the home page.</p>
           <Button to="/" arrow className="mt-9">
             Back to the home page
           </Button>

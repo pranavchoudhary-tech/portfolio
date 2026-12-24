@@ -20,7 +20,6 @@ export default function Faq() {
         <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeading
             id="faq-title"
-            tone="paper"
             eyebrow="FAQ"
             title={
               <>
@@ -31,13 +30,13 @@ export default function Faq() {
             className=""
           />
           {whatsapp && (
-            <Button href={whatsappLink(whatsapp, greeting)} variant="ink" className="mt-8">
+            <Button href={whatsappLink(whatsapp, greeting)} className="mt-8">
               <WhatsAppIcon className="size-5" /> Ask on WhatsApp
             </Button>
           )}
         </div>
 
-        <ul className="border-t border-ink/10">
+        <ul className="border-t border-main/15">
           {faqs.map((item, i) => (
             <FaqItem
               key={item.q}
@@ -55,7 +54,7 @@ export default function Faq() {
 
 function FaqItem({ item, id, open, onToggle }) {
   return (
-    <li className="border-b border-ink/10">
+    <li className="border-b border-main/15">
       <h3>
         <button
           type="button"
@@ -69,7 +68,7 @@ function FaqItem({ item, id, open, onToggle }) {
           <span
             aria-hidden="true"
             className={`grid size-9 shrink-0 place-items-center rounded-full border transition-[transform,background-color,color,border-color] duration-300 ${
-              open ? 'rotate-45 border-ink bg-ink text-paper' : 'border-ink/15'
+              open ? 'rotate-45 border-accent bg-accent text-on-accent' : 'border-main/20'
             }`}
           >
             <Plus className="size-4" />
@@ -88,7 +87,7 @@ function FaqItem({ item, id, open, onToggle }) {
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden"
           >
-            <p className="max-w-2xl pb-7 text-lg text-stone">{item.a}</p>
+            <p className="max-w-2xl pb-7 text-lg text-soft">{item.a}</p>
           </motion.div>
         )}
       </AnimatePresence>

@@ -19,22 +19,22 @@ export default function Footer() {
 
   return (
     // bottom padding keeps the last row clear of the Netlify badge
-    <footer className="border-t border-white/[0.07] pt-16 pb-16">
+    <footer className="tone-deep bg-page pt-16 pb-16 text-main">
       <Container>
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <Logo />
-            <p className="mt-5 max-w-sm text-fog">
+            <p className="mt-5 max-w-sm text-soft">
               Full-stack developer in {profile.location.split(',')[0]}, building fast, honest websites for businesses.
             </p>
           </div>
 
           <nav aria-label="Footer">
-            <h2 className="font-mono text-xs tracking-[0.18em] text-fog uppercase">Explore</h2>
+            <h2 className="font-mono text-xs tracking-[0.18em] text-soft uppercase">Explore</h2>
             <ul className="mt-2 grid grid-cols-2 gap-x-6">
               {[...navLinks, { id: 'contact', label: 'Contact' }].map((link) => (
                 <li key={link.id}>
-                  <Link to={`/#${link.id}`} className="inline-flex min-h-11 items-center text-snow/80 transition-colors hover:text-lime">
+                  <Link to={`/#${link.id}`} className="inline-flex min-h-11 items-center text-main/80 transition-colors hover:text-accent">
                     {link.label}
                   </Link>
                 </li>
@@ -43,7 +43,7 @@ export default function Footer() {
           </nav>
 
           <div>
-            <h2 className="font-mono text-xs tracking-[0.18em] text-fog uppercase">Elsewhere</h2>
+            <h2 className="font-mono text-xs tracking-[0.18em] text-soft uppercase">Elsewhere</h2>
             <ul className="mt-2">
               {elsewhere.map((item) => {
                 const external = item.href.startsWith('http')
@@ -52,7 +52,7 @@ export default function Footer() {
                     <a
                       href={item.href}
                       {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
-                      className="inline-flex min-h-11 items-center text-snow/80 transition-colors hover:text-lime"
+                      className="inline-flex min-h-11 items-center text-main/80 transition-colors hover:text-accent"
                     >
                       {item.label}
                       {external && <span className="sr-only"> (opens in a new tab)</span>}
@@ -64,11 +64,11 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col-reverse gap-4 border-t border-white/[0.07] py-6 text-sm text-fog sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-16 flex flex-col-reverse gap-4 border-t border-main/[0.07] py-6 text-sm text-soft sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {profile.name}. Built with React and Tailwind CSS.
           </p>
-          <a href="#top" className="inline-flex min-h-11 items-center gap-1.5 transition-colors hover:text-snow">
+          <a href="#top" className="inline-flex min-h-11 items-center gap-1.5 transition-colors hover:text-main">
             Back to top <ArrowUp className="size-4" aria-hidden="true" />
           </a>
         </div>

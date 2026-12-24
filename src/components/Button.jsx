@@ -2,12 +2,8 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 
 const variants = {
-  primary:
-    'bg-lime text-ink shadow-[0_0_0_1px_rgb(196_248_42/0.25),0_10px_30px_-10px_rgb(196_248_42/0.55)] hover:bg-[#d3ff4d]',
-  ghost: 'border border-white/15 bg-white/[0.03] text-snow hover:border-white/30 hover:bg-white/[0.07]',
-  // ink and outline are for the light panel
-  ink: 'bg-ink text-paper hover:bg-black',
-  outline: 'border border-ink/15 text-ink hover:border-ink/40 hover:bg-ink/[0.04]',
+  primary: 'bg-accent text-on-accent hover:bg-accent/90',
+  outline: 'border border-main/30 text-main hover:border-main/60 hover:bg-main/5',
 }
 
 const sizes = {
@@ -19,7 +15,7 @@ const sizes = {
 export default function Button({ to, href, variant = 'primary', size = 'md', arrow = false, className = '', children, ...props }) {
   const external = Boolean(href && /^https?:\/\//.test(href))
   const Arrow = external ? ArrowUpRight : ArrowRight
-  const classes = `group inline-flex items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition-[background-color,border-color,color,transform,box-shadow] duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 ${sizes[size]} ${variants[variant]} ${className}`
+  const classes = `group inline-flex items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 ${sizes[size]} ${variants[variant]} ${className}`
 
   const content = (
     <>

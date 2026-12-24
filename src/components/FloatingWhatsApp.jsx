@@ -6,6 +6,7 @@ import { WhatsAppIcon } from './BrandIcons.jsx'
 
 // Shows up once you scroll past the hero. Phones have the button in the navbar instead.
 // bottom-20 keeps it above the Netlify badge in the same corner.
+// The focus ring is drawn inside the button, outside it would disappear over the green sections.
 export default function FloatingWhatsApp() {
   const { whatsapp } = profile.contact
   const [visible, setVisible] = useState(false)
@@ -30,7 +31,7 @@ export default function FloatingWhatsApp() {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.6, y: 20 }}
           transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-          className="group fixed right-6 bottom-20 z-40 hidden items-center gap-2 rounded-full bg-[#25d366] p-3.5 text-ink shadow-[0_12px_40px_-8px_rgb(37_211_102/0.6)] sm:flex"
+          className="group fixed right-6 bottom-20 z-40 hidden items-center gap-2 rounded-full bg-[#25d366] p-3.5 text-ink shadow-[0_10px_30px_-10px_rgb(0_0_0/0.35)] focus-visible:-outline-offset-4 sm:flex"
         >
           <span aria-hidden="true" className="absolute inset-0 -z-10 animate-ping-slow rounded-full bg-[#25d366]/40" />
           <WhatsAppIcon className="size-6" />
